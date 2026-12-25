@@ -1,0 +1,13 @@
+﻿id,mode,with_flag,flag_overwritten
+H003,nonadditive,unsupported,accepted
+H008,online,unsupported,accepted
+H012,nonadditive,unsupported,accepted
+H015,release,unsupported,accepted
+H021,precedence,unsupported,accepted
+H037,online,unsupported,accepted
+H044,release,unsupported,accepted
+H046,precedence,unsupported,accepted
+H048,precedence,unsupported,accepted
+H050,release,unsupported,accepted
+H056,nonadditive,unsupported,accepted
+H060,online,unsupported,accepted

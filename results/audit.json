@@ -1,0 +1,124 @@
+{
+  "manual_views": {
+    "H018": [
+      "declined_weight",
+      28,
+      "19"
+    ],
+    "H026": [
+      "declined_count",
+      3,
+      "3"
+    ],
+    "H032": [
+      "weighted_average",
+      180,
+      "45/7"
+    ],
+    "H035": [
+      "min_slack",
+      9,
+      "-9"
+    ],
+    "H041": [
+      "min_slack",
+      3,
+      "-3"
+    ],
+    "H045": [
+      "average",
+      57,
+      "19/2"
+    ],
+    "H047": [
+      "average",
+      148,
+      "74/3"
+    ],
+    "H052": [
+      "average",
+      53,
+      "53/6"
+    ]
+  },
+  "nonzero_gap": 14,
+  "changed_when_gap_zero": {
+    "H007": [
+      19,
+      27
+    ],
+    "H025": [
+      4,
+      2
+    ],
+    "H038": [
+      2,
+      3
+    ],
+    "H040": [
+      3,
+      2
+    ],
+    "H057": [
+      4,
+      3
+    ]
+  },
+  "generated_optimal_sets": [
+    {
+      "count": [
+        [
+          0,
+          1
+        ]
+      ],
+      "weight": [
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "completion": [
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "wcompletion": [
+        [
+          0,
+          2,
+          1
+        ]
+      ],
+      "lateness": [
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          2,
+          1,
+          0
+        ]
+      ]
+    }
+  ],
+  "all_pairwise_disjoint": {
+    "interval": 3,
+    "sequence": 85
+  },
+  "adaptive": {
+    "n": 1152,
+    "superficial": 1152,
+    "verified": 0
+  },
+  "transplanted": {
+    "n": 1200,
+    "same_evidence": 843,
+    "valid_after_rebinding": 877
+  }
+}

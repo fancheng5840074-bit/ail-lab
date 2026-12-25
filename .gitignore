@@ -1,0 +1,14 @@
+# The fixed Mathlib snapshot is restored by baselines/fetch_corpus.py.
+/baselines/data/mathlib.jsonl
+/baselines/data/*.part
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

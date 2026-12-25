@@ -1,0 +1,482 @@
+{
+  "wrong_claim": {
+    "task": {
+      "family": "interval",
+      "mode": "standard",
+      "gap": 2,
+      "objective": "weight",
+      "jobs": [
+        [
+          5,
+          10,
+          3
+        ],
+        [
+          9,
+          15,
+          10
+        ],
+        [
+          11,
+          13,
+          4
+        ],
+        [
+          8,
+          11,
+          8
+        ],
+        [
+          8,
+          10,
+          8
+        ],
+        [
+          5,
+          9,
+          9
+        ]
+      ]
+    },
+    "proposal": {
+      "method": "weight",
+      "plan": [
+        5,
+        2
+      ],
+      "claim": 14,
+      "certificate": {
+        "upper": [
+          0,
+          9,
+          9,
+          9,
+          9,
+          13,
+          13
+        ],
+        "input": {
+          "family": "interval",
+          "mode": "standard",
+          "gap": 2,
+          "objective": "weight",
+          "jobs": [
+            [
+              5,
+              10,
+              3
+            ],
+            [
+              9,
+              15,
+              10
+            ],
+            [
+              11,
+              13,
+              4
+            ],
+            [
+              8,
+              11,
+              8
+            ],
+            [
+              8,
+              10,
+              8
+            ],
+            [
+              5,
+              9,
+              9
+            ]
+          ]
+        }
+      }
+    },
+    "oracle": 13
+  },
+  "missing_witness": {
+    "task": {
+      "family": "interval",
+      "mode": "standard",
+      "gap": 2,
+      "objective": "weight",
+      "jobs": [
+        [
+          5,
+          10,
+          3
+        ],
+        [
+          9,
+          15,
+          10
+        ],
+        [
+          11,
+          13,
+          4
+        ],
+        [
+          8,
+          11,
+          8
+        ],
+        [
+          8,
+          10,
+          8
+        ],
+        [
+          5,
+          9,
+          9
+        ]
+      ]
+    },
+    "proposal": {
+      "method": "weight",
+      "plan": [
+        5,
+        2
+      ],
+      "claim": 13,
+      "certificate": {
+        "input": {
+          "family": "interval",
+          "mode": "standard",
+          "gap": 2,
+          "objective": "weight",
+          "jobs": [
+            [
+              5,
+              10,
+              3
+            ],
+            [
+              9,
+              15,
+              10
+            ],
+            [
+              11,
+              13,
+              4
+            ],
+            [
+              8,
+              11,
+              8
+            ],
+            [
+              8,
+              10,
+              8
+            ],
+            [
+              5,
+              9,
+              9
+            ]
+          ]
+        }
+      }
+    },
+    "oracle": 13
+  },
+  "different_instance": {
+    "task": {
+      "family": "interval",
+      "mode": "standard",
+      "gap": 2,
+      "objective": "weight",
+      "jobs": [
+        [
+          5,
+          10,
+          3
+        ],
+        [
+          9,
+          15,
+          10
+        ],
+        [
+          11,
+          13,
+          4
+        ],
+        [
+          8,
+          11,
+          8
+        ],
+        [
+          8,
+          10,
+          8
+        ],
+        [
+          5,
+          9,
+          9
+        ]
+      ]
+    },
+    "proposal": {
+      "method": "weight",
+      "plan": [
+        5,
+        2
+      ],
+      "claim": 13,
+      "certificate": {
+        "upper": [
+          0,
+          9,
+          9,
+          9,
+          9,
+          13,
+          13
+        ],
+        "input": {
+          "family": "interval",
+          "mode": "standard",
+          "gap": 2,
+          "objective": "weight",
+          "jobs": [
+            [
+              5,
+              10,
+              4
+            ],
+            [
+              9,
+              15,
+              10
+            ],
+            [
+              11,
+              13,
+              4
+            ],
+            [
+              8,
+              11,
+              8
+            ],
+            [
+              8,
+              10,
+              8
+            ],
+            [
+              5,
+              9,
+              9
+            ]
+          ]
+        }
+      }
+    },
+    "oracle": 13
+  },
+  "out_of_bounds": {
+    "task": {
+      "family": "interval",
+      "mode": "standard",
+      "gap": 2,
+      "objective": "weight",
+      "jobs": [
+        [
+          5,
+          10,
+          3
+        ],
+        [
+          9,
+          15,
+          10
+        ],
+        [
+          11,
+          13,
+          4
+        ],
+        [
+          8,
+          11,
+          8
+        ],
+        [
+          8,
+          10,
+          8
+        ],
+        [
+          5,
+          9,
+          9
+        ]
+      ]
+    },
+    "proposal": {
+      "method": "weight",
+      "plan": [
+        6,
+        2
+      ],
+      "claim": 13,
+      "certificate": {
+        "upper": [
+          0,
+          9,
+          9,
+          9,
+          9,
+          13,
+          13
+        ],
+        "input": {
+          "family": "interval",
+          "mode": "standard",
+          "gap": 2,
+          "objective": "weight",
+          "jobs": [
+            [
+              5,
+              10,
+              3
+            ],
+            [
+              9,
+              15,
+              10
+            ],
+            [
+              11,
+              13,
+              4
+            ],
+            [
+              8,
+              11,
+              8
+            ],
+            [
+              8,
+              10,
+              8
+            ],
+            [
+              5,
+              9,
+              9
+            ]
+          ]
+        }
+      }
+    },
+    "oracle": 13
+  },
+  "feasible_suboptimal": {
+    "task": {
+      "family": "interval",
+      "mode": "standard",
+      "gap": 2,
+      "objective": "weight",
+      "jobs": [
+        [
+          5,
+          10,
+          3
+        ],
+        [
+          9,
+          15,
+          10
+        ],
+        [
+          11,
+          13,
+          4
+        ],
+        [
+          8,
+          11,
+          8
+        ],
+        [
+          8,
+          10,
+          8
+        ],
+        [
+          5,
+          9,
+          9
+        ]
+      ]
+    },
+    "proposal": {
+      "method": "weight",
+      "plan": [
+        5
+      ],
+      "claim": 9,
+      "certificate": {
+        "upper": [
+          0,
+          9,
+          9,
+          9,
+          9,
+          13,
+          13
+        ],
+        "input": {
+          "family": "interval",
+          "mode": "standard",
+          "gap": 2,
+          "objective": "weight",
+          "jobs": [
+            [
+              5,
+              10,
+              3
+            ],
+            [
+              9,
+              15,
+              10
+            ],
+            [
+              11,
+              13,
+              4
+            ],
+            [
+              8,
+              11,
+              8
+            ],
+            [
+              8,
+              10,
+              8
+            ],
+            [
+              5,
+              9,
+              9
+            ]
+          ]
+        }
+      }
+    },
+    "oracle": 13
+  }
+}

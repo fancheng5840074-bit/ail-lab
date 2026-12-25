@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.pt binary
+# These files are checked against the exact upstream Git blobs.
+/baselines/upstream/** -text
+# Preserve byte-for-byte experiment archives across checkouts.
+*.csv -text
+/results/** -text
+/baselines/results/** -text
+/baselines/alpha/result.json -text
+/examples/home.proof.json -text

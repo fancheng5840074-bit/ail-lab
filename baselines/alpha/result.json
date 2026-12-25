@@ -1,0 +1,35 @@
+{
+  "sample": "decomposition_245",
+  "dimensions": [
+    2,
+    4,
+    5
+  ],
+  "terms": 32,
+  "tensor_scale": 8,
+  "original": {
+    "checked": 1600,
+    "mismatches": 0,
+    "first_mismatch": null,
+    "accepted": true
+  },
+  "mutation": {
+    "entry": "U[0][0]",
+    "scaled_from": 0,
+    "scaled_to": 1
+  },
+  "negative_control": {
+    "checked": 1600,
+    "mismatches": 24,
+    "first_mismatch": {
+      "index": [
+        0,
+        0,
+        3
+      ],
+      "scaled_expected": 0,
+      "scaled_actual": -2
+    },
+    "accepted": false
+  }
+}

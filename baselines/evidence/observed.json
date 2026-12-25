@@ -1,0 +1,34 @@
+{
+  "42b9d7c77e77fc158d44cb31ef320798c3c73492": {
+    "repository_full_name": "Arthur742Ramos/blackwell-approachability-lean",
+    "ref": "42b9d7c77e77fc158d44cb31ef320798c3c73492",
+    "path": "rate-preserving-reduction/RateReductionChallenge.lean",
+    "url": "https://github.com/Arthur742Ramos/blackwell-approachability-lean/blob/42b9d7c77e77fc158d44cb31ef320798c3c73492/rate-preserving-reduction/RateReductionChallenge.lean",
+    "sha256": "913b9db7a1c7963515b60c7aafef700ea5d3d4505d03b2afeef2257077bfbe05",
+    "git_blob": "81ccab76fcbe395ee3f53b15f3fc0ab568f70580"
+  },
+  "f3ef2ef312d44bbc693c1d5bea9cee654a29b598": {
+    "repository_full_name": "pmaronow/ccv-palomar",
+    "ref": "f3ef2ef312d44bbc693c1d5bea9cee654a29b598",
+    "path": "Challenge.lean",
+    "url": "https://github.com/pmaronow/ccv-palomar/blob/f3ef2ef312d44bbc693c1d5bea9cee654a29b598/Challenge.lean",
+    "sha256": "dfbee4219a6ae8dba47b117e78686ce75b43b8f31ea297c1169e685414a2d3f1",
+    "git_blob": "57579a2e221989f91fbee6f2dd298507f5b778ef"
+  },
+  "3a38bfbb70379e051b51155def1423846fab3a90": {
+    "repository_full_name": "AxiomMath/CollatzPositiveDensity",
+    "ref": "3a38bfbb70379e051b51155def1423846fab3a90",
+    "path": "Challenge/Basic.lean",
+    "url": "https://github.com/AxiomMath/CollatzPositiveDensity/blob/3a38bfbb70379e051b51155def1423846fab3a90/Challenge/Basic.lean",
+    "sha256": "e3e828be137de84f97cee84c4635f5f726fb975d1641dacff3b213130f5bf235",
+    "git_blob": "ccf94cba9deed71036fc0917edd21527d5220001"
+  },
+  "1255b77afe71f5fd83797b301e6c0fa810f2e3e7": {
+    "repository_full_name": "Asaka-Astronage/erdos-logarithmic-representations",
+    "ref": "1255b77afe71f5fd83797b301e6c0fa810f2e3e7",
+    "path": "palomar/Challenge.lean",
+    "url": "https://github.com/Asaka-Astronage/erdos-logarithmic-representations/blob/1255b77afe71f5fd83797b301e6c0fa810f2e3e7/palomar/Challenge.lean",
+    "sha256": "1e40bf59b46ae562524492f78633c0a68b3b10fe3b087124e7610e94af9e15a8",
+    "git_blob": "569841157f690e38784d05381b0191f2c0743027"
+  }
+}

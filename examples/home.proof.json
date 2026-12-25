@@ -1,0 +1,45 @@
+{
+  "method": "weight",
+  "plan": [
+    2,
+    3
+  ],
+  "claim": 14,
+  "certificate": {
+    "upper": [
+      0,
+      3,
+      6,
+      10,
+      14
+    ],
+    "input": {
+      "family": "interval",
+      "objective": "weight",
+      "mode": "standard",
+      "gap": 0,
+      "jobs": [
+        [
+          540,
+          600,
+          3
+        ],
+        [
+          600,
+          660,
+          3
+        ],
+        [
+          540,
+          660,
+          10
+        ],
+        [
+          660,
+          720,
+          4
+        ]
+      ]
+    }
+  }
+}

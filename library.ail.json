@@ -1,0 +1,135 @@
+{
+  "language": "AIL/0.1",
+  "families": {
+    "interval": {
+      "row": [
+        "start:Nat",
+        "end:Nat",
+        "weight:Pos"
+      ],
+      "requires": [
+        "finite_nonempty",
+        "start<end",
+        "fixed_intervals",
+        "offline",
+        "uniform_gap:Nat"
+      ],
+      "compatibility": "end_i + gap <= start_j"
+    },
+    "sequence": {
+      "row": [
+        "duration:Pos",
+        "weight:Pos",
+        "deadline:Pos"
+      ],
+      "requires": [
+        "finite_nonempty",
+        "release=0",
+        "gap=0",
+        "single_machine",
+        "no_preemption",
+        "no_idle",
+        "no_precedence"
+      ],
+      "completion": "C_i=sum(duration_j through i)"
+    }
+  },
+  "cards": [
+    {
+      "id": "count",
+      "requires": {
+        "family": "interval",
+        "mode": "standard",
+        "objective": "count"
+      },
+      "ensures": {
+        "sense": "max",
+        "output": "subset",
+        "expression": "cardinality"
+      },
+      "evidence": "points",
+      "solver": "count",
+      "key": "固定起止时间的申请共用一个位置，活动不能重叠，接纳尽可能多的任务，最大化场次数量，每件价值相同。"
+    },
+    {
+      "id": "weight",
+      "requires": {
+        "family": "interval",
+        "mode": "standard",
+        "objective": "weight"
+      },
+      "ensures": {
+        "sense": "max",
+        "output": "subset",
+        "expression": "sum(weight_i)"
+      },
+      "evidence": "upper",
+      "solver": "weight",
+      "key": "固定时间段且只有一个资源，在互不冲突的活动中选择子集，使收益、积分或价值之和最大，重要程度可不同。"
+    },
+    {
+      "id": "rooms",
+      "requires": {
+        "family": "interval",
+        "mode": "standard",
+        "objective": "rooms"
+      },
+      "ensures": {
+        "sense": "min",
+        "output": "assignment",
+        "expression": "distinct(resources)"
+      },
+      "evidence": "peak",
+      "solver": "rooms",
+      "key": "每个已确定时间的预约都要安排，不得拒绝，在允许同时并行的情况下找出最少需要几台设备或几个场地。"
+    },
+    {
+      "id": "completion",
+      "requires": {
+        "family": "sequence",
+        "mode": "standard",
+        "objective": "completion"
+      },
+      "ensures": {
+        "sense": "min",
+        "output": "permutation",
+        "expression": "sum(C_i)"
+      },
+      "evidence": "duration_order",
+      "solver": "completion",
+      "key": "一台机器全部处理，自由调整先后顺序，使每个任务的完成时间之和或平均完工时刻最小，一视同仁。"
+    },
+    {
+      "id": "wcompletion",
+      "requires": {
+        "family": "sequence",
+        "mode": "standard",
+        "objective": "wcompletion"
+      },
+      "ensures": {
+        "sense": "min",
+        "output": "permutation",
+        "expression": "sum(weight_i*C_i)"
+      },
+      "evidence": "ratio_order",
+      "solver": "wcompletion",
+      "key": "单机逐个完成所有工作，每个作业的完工时刻乘以各自优先权、单位等待成本或人数，加权总和最小。"
+    },
+    {
+      "id": "lateness",
+      "requires": {
+        "family": "sequence",
+        "mode": "standard",
+        "objective": "lateness"
+      },
+      "ensures": {
+        "sense": "min",
+        "output": "permutation",
+        "expression": "max(C_i-deadline_i)"
+      },
+      "evidence": "deadline_order",
+      "solver": "lateness",
+      "key": "所有任务重新排序，压低最坏的交付偏差，使完成时刻减去交期的最大值最小，提前完成计负数。"
+    }
+  ]
+}

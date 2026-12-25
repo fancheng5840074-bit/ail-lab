@@ -1,0 +1,317 @@
+{
+  "environment": {
+    "python": "3.11.5",
+    "torch": "2.2.0+cu121",
+    "numpy": "1.24.3",
+    "platform": "win32"
+  },
+  "retrieval": {
+    "n": 48,
+    "out_of_scope": 12,
+    "reject_with_flag": 12,
+    "accept_if_overwritten": 12,
+    "direct": 48,
+    "max_text_length": 65,
+    "metrics": {
+      "cards": {
+        "top1": {
+          "mean": 0.4583333333333333,
+          "sd": null
+        },
+        "top2": {
+          "mean": 0.8333333333333334,
+          "sd": null
+        },
+        "top3": {
+          "mean": 0.9375,
+          "sd": null
+        },
+        "rr": {
+          "mean": 0.6961805555555555,
+          "sd": null
+        },
+        "family1": {
+          "mean": 0.5208333333333334,
+          "sd": null
+        },
+        "family2": {
+          "mean": 0.9166666666666666,
+          "sd": null
+        },
+        "self_pass": {
+          "mean": 1.0,
+          "sd": null
+        },
+        "bound_pass": {
+          "mean": 0.5208333333333334,
+          "sd": null
+        },
+        "plan_optimal": {
+          "mean": 0.5416666666666666,
+          "sd": null
+        },
+        "infeasible": {
+          "mean": 0.125,
+          "sd": null
+        },
+        "suboptimal": {
+          "mean": 0.3333333333333333,
+          "sd": null
+        },
+        "accidental": {
+          "mean": 0.020833333333333332,
+          "sd": null
+        }
+      },
+      "centroid": {
+        "top1": {
+          "mean": 0.8125,
+          "sd": null
+        },
+        "top2": {
+          "mean": 0.9583333333333334,
+          "sd": null
+        },
+        "top3": {
+          "mean": 0.9791666666666666,
+          "sd": null
+        },
+        "rr": {
+          "mean": 0.8958333333333334,
+          "sd": null
+        },
+        "family1": {
+          "mean": 0.8541666666666666,
+          "sd": null
+        },
+        "family2": {
+          "mean": 0.9583333333333334,
+          "sd": null
+        },
+        "self_pass": {
+          "mean": 1.0,
+          "sd": null
+        },
+        "bound_pass": {
+          "mean": 0.8541666666666666,
+          "sd": null
+        },
+        "plan_optimal": {
+          "mean": 0.8541666666666666,
+          "sd": null
+        },
+        "infeasible": {
+          "mean": 0.020833333333333332,
+          "sd": null
+        },
+        "suboptimal": {
+          "mean": 0.125,
+          "sd": null
+        },
+        "accidental": {
+          "mean": 0.0,
+          "sd": null
+        }
+      },
+      "ridge": {
+        "top1": {
+          "mean": 0.8125,
+          "sd": null
+        },
+        "top2": {
+          "mean": 0.9583333333333334,
+          "sd": null
+        },
+        "top3": {
+          "mean": 0.9791666666666666,
+          "sd": null
+        },
+        "rr": {
+          "mean": 0.8975694444444443,
+          "sd": null
+        },
+        "family1": {
+          "mean": 0.8541666666666666,
+          "sd": null
+        },
+        "family2": {
+          "mean": 0.9791666666666666,
+          "sd": null
+        },
+        "self_pass": {
+          "mean": 1.0,
+          "sd": null
+        },
+        "bound_pass": {
+          "mean": 0.8541666666666666,
+          "sd": null
+        },
+        "plan_optimal": {
+          "mean": 0.875,
+          "sd": null
+        },
+        "infeasible": {
+          "mean": 0.020833333333333332,
+          "sd": null
+        },
+        "suboptimal": {
+          "mean": 0.10416666666666667,
+          "sd": null
+        },
+        "accidental": {
+          "mean": 0.020833333333333332,
+          "sd": null
+        }
+      },
+      "no_attention": {
+        "top1": {
+          "mean": 0.4291666666666667,
+          "sd": 0.09614983966011939
+        },
+        "top2": {
+          "mean": 0.5125,
+          "sd": 0.09386566938390672
+        },
+        "top3": {
+          "mean": 0.725,
+          "sd": 0.04516559039308082
+        },
+        "rr": {
+          "mean": 0.6018055555555556,
+          "sd": 0.06415789156568598
+        },
+        "family1": {
+          "mean": 0.4791666666666667,
+          "sd": 0.10099333036284021
+        },
+        "family2": {
+          "mean": 0.7791666666666667,
+          "sd": 0.0501733107449679
+        },
+        "self_pass": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "bound_pass": {
+          "mean": 0.4791666666666667,
+          "sd": 0.10099333036284021
+        },
+        "plan_optimal": {
+          "mean": 0.5374999999999999,
+          "sd": 0.09478594305064436
+        },
+        "infeasible": {
+          "mean": 0.16666666666666669,
+          "sd": 0.04885849749816072
+        },
+        "suboptimal": {
+          "mean": 0.29583333333333334,
+          "sd": 0.0876486831998443
+        },
+        "accidental": {
+          "mean": 0.058333333333333334,
+          "sd": 0.07424387367168943
+        }
+      },
+      "attention": {
+        "top1": {
+          "mean": 0.3833333333333333,
+          "sd": 0.047961935138422236
+        },
+        "top2": {
+          "mean": 0.5,
+          "sd": 0.09316949906249125
+        },
+        "top3": {
+          "mean": 0.7458333333333333,
+          "sd": 0.07424387367168944
+        },
+        "rr": {
+          "mean": 0.5792361111111111,
+          "sd": 0.046690351339211546
+        },
+        "family1": {
+          "mean": 0.4625,
+          "sd": 0.10561493213030482
+        },
+        "family2": {
+          "mean": 0.7958333333333333,
+          "sd": 0.08122328620674137
+        },
+        "self_pass": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "bound_pass": {
+          "mean": 0.4625,
+          "sd": 0.10561493213030482
+        },
+        "plan_optimal": {
+          "mean": 0.5166666666666666,
+          "sd": 0.10248644896874036
+        },
+        "infeasible": {
+          "mean": 0.175,
+          "sd": 0.07306532465312576
+        },
+        "suboptimal": {
+          "mean": 0.30833333333333335,
+          "sd": 0.08513673642376063
+        },
+        "accidental": {
+          "mean": 0.05416666666666666,
+          "sd": 0.07739239842086129
+        }
+      }
+    },
+    "bootstrap": {
+      "top1_attention_minus_ridge": -0.4291666666666667,
+      "paired_percentiles": [
+        -0.5208333333333334,
+        -0.3291666666666667
+      ]
+    }
+  },
+  "numeric": {
+    "oracle_matches": {
+      "count": 200,
+      "weight": 200,
+      "rooms": 200,
+      "completion": 200,
+      "wcompletion": 200,
+      "lateness": 200
+    },
+    "mutations": {
+      "wrong_claim": {
+        "attempts": 1200,
+        "feasible": 1200,
+        "recomputed": 0,
+        "accepted": 0
+      },
+      "missing_witness": {
+        "attempts": 1200,
+        "feasible": 1200,
+        "recomputed": 1200,
+        "accepted": 0
+      },
+      "different_instance": {
+        "attempts": 1200,
+        "feasible": 1200,
+        "recomputed": 1200,
+        "accepted": 0
+      },
+      "out_of_bounds": {
+        "attempts": 1200,
+        "feasible": 0,
+        "recomputed": 0,
+        "accepted": 0
+      },
+      "feasible_suboptimal": {
+        "attempts": 1152,
+        "feasible": 1152,
+        "recomputed": 1152,
+        "accepted": 0
+      }
+    }
+  }
+}

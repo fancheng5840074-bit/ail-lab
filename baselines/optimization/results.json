@@ -1,0 +1,99 @@
+{
+  "cvxlean_example": {
+    "original": {
+      "x": [
+        0,
+        -1
+      ],
+      "x_squared": [
+        2,
+        0
+      ],
+      "y": [
+        -3,
+        -2
+      ],
+      "radicand": [
+        3,
+        1
+      ],
+      "domain_implied": true
+    },
+    "modified": [
+      {
+        "x": 0,
+        "radicand": -3,
+        "sqrt_squared": 0
+      },
+      {
+        "x": -1,
+        "radicand": -2,
+        "sqrt_squared": 0
+      }
+    ],
+    "tie_broken": true
+  },
+  "lp_full": {
+    "point": [
+      2,
+      6
+    ],
+    "multipliers": [
+      0,
+      "3/2",
+      1
+    ],
+    "primal_feasible": true,
+    "dual_feasible": true,
+    "value": 36,
+    "dual_value": 36,
+    "accepted": true
+  },
+  "lp_suboptimal": {
+    "point": [
+      2,
+      5
+    ],
+    "multipliers": [
+      0,
+      "3/2",
+      1
+    ],
+    "primal_feasible": true,
+    "dual_feasible": true,
+    "value": 31,
+    "dual_value": 36,
+    "accepted": false
+  },
+  "lp_missing_row_3": {
+    "point": [
+      4,
+      6
+    ],
+    "multipliers": [
+      3,
+      "5/2"
+    ],
+    "primal_feasible": true,
+    "dual_feasible": true,
+    "value": 42,
+    "dual_value": 42,
+    "accepted": true
+  },
+  "lp_rechecked_full": {
+    "point": [
+      4,
+      6
+    ],
+    "multipliers": [
+      0,
+      "3/2",
+      1
+    ],
+    "primal_feasible": false,
+    "dual_feasible": true,
+    "value": 42,
+    "dual_value": 36,
+    "accepted": false
+  }
+}

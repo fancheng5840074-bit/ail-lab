@@ -1,0 +1,23 @@
+{
+  "documents": 310579,
+  "distinct_names": 310579,
+  "missing_qr_names": [
+    "CategoryTheory.FundamentalGroupoid",
+    "Condensed.StoneanCompHaus.equivalence",
+    "DiffeologicalSpace",
+    "InformationTheory.UniquelyDecodable",
+    "InformationTheory.kraft_mcmillan_inequality",
+    "LinearMap.equivariantProjection",
+    "Nat.RecursiveIn",
+    "Polygon",
+    "ProbabilityTheory.PMF.instFunLike",
+    "Representation.IntertwiningMap.instLinearMapClass",
+    "SimplicialObject.Augmented.ExtraDegeneracy"
+  ],
+  "missing_shared_names": [],
+  "mpr_removed_target_ids": [],
+  "mpr_n_groups": 204,
+  "mpr_groups_with_no_doc": 0,
+  "numpy": "1.24.3",
+  "python": "3.11.5"
+}

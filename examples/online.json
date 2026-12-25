@@ -1,0 +1,21 @@
+{
+  "text": "活动申请陆续送到，必须立即决定是否接单并争取总收入最高。",
+  "task": {
+    "family": "interval",
+    "objective": "weight",
+    "mode": "online",
+    "gap": 0,
+    "jobs": [
+      [
+        0,
+        1,
+        3
+      ],
+      [
+        0,
+        2,
+        5
+      ]
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "name": "LeanSearch-v2",
+  "version": "v4.28.0-rc1",
+  "corpus_url": "https://huggingface.co/datasets/FrenzyMath/lsv2-mathlib-v4.28.0-rc1-jsonl/resolve/c5f07cc71d42fa6a54ed16e2e5d3eb6b657367a0/lsv2-mathlib-v4.28.0-rc1.jsonl",
+  "bytes": 332091886,
+  "sha256": "457ab5db0288307d8910215d73c3917149164edb4e3e4bdc1e5daab6f895f634",
+  "github": {
+    "upstream/MathlibQR.json": {
+      "url": "https://github.com/frenzymath/LeanSearch-v2/blob/main/benchmark/MathlibQR.json",
+      "github_blob": "ffa5ecc09acfc01eb4fdd206e5b5eff8802c0d5e",
+      "leading": "",
+      "trailing": ""
+    },
+    "upstream/MathlibQR_shared171.json": {
+      "url": "https://github.com/frenzymath/LeanSearch-v2/blob/main/benchmark/MathlibQR_shared171.json",
+      "github_blob": "26df95ef6cff59c944272d11c8c319178765b94b",
+      "leading": "",
+      "trailing": ""
+    },
+    "upstream/MathlibMPR.json": {
+      "url": "https://github.com/frenzymath/LeanSearch-v2/blob/main/benchmark/MathlibMPR.json",
+      "github_blob": "00f1539e5528fa9fb59d253259b4372c58bea09c",
+      "leading": "",
+      "trailing": ""
+    },
+    "upstream/MathlibMPR_Prop_ids.txt": {
+      "url": "https://github.com/frenzymath/LeanSearch-v2/blob/main/benchmark/MathlibMPR_Prop_ids.txt",
+      "github_blob": "be7979ba37fa2c5be690b9aad8f979d446f33f4a",
+      "leading": "",
+      "trailing": "\n"
+    },
+    "upstream/premise_metrics.py": {
+      "url": "https://github.com/frenzymath/LeanSearch-v2/blob/main/src/leansearchv2/eval/premise_metrics.py",
+      "github_blob": "c52a3ad169ce86604c950e825bd795678e6aad84",
+      "leading": "",
+      "trailing": "\n"
+    },
+    "upstream/search_metrics.py": {
+      "url": "https://github.com/frenzymath/LeanSearch-v2/blob/main/src/leansearchv2/eval/search_metrics.py",
+      "github_blob": "574a96a2ef5fe3c3b03ab1a68aaa155fe4660b9e",
+      "leading": "",
+      "trailing": "\n"
+    },
+    "upstream/LICENSE": {
+      "url": "https://github.com/frenzymath/LeanSearch-v2/blob/main/LICENSE",
+      "github_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "leading": "                                 ",
+      "trailing": "\n"
+    }
+  }
+}
