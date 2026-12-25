@@ -1,0 +1,17 @@
+{
+  "bytes": 332091886,
+  "distinct_names": 310579,
+  "distinct_premise_names": 273,
+  "distinct_target_names_checked": 53,
+  "exact_target_collisions": [],
+  "groups_without_candidate": 0,
+  "missing_premise_names": [
+    "Real.iSup_fun_mul_eq_iSup_mul_iSup_of_nonneg",
+    "finprod_le_finprod"
+  ],
+  "premise_groups": 164,
+  "rows": 310579,
+  "scope": "Exact full names in the retrieval snapshot only. No semantic or Lean environment check.",
+  "sha256": "457ab5db0288307d8910215d73c3917149164edb4e3e4bdc1e5daab6f895f634",
+  "version": "v4.28.0-rc1"
+}

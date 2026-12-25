@@ -8,3 +8,5 @@
 /baselines/results/** -text
 /baselines/alpha/result.json -text
 /examples/home.proof.json -text
+# T1/T2 manifests and their inputs are checked as bytes.
+/phase1/** -text

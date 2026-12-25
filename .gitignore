@@ -12,3 +12,5 @@ venv/
 .vscode/
 .DS_Store
 Thumbs.db
+/phase1/runs/
+/phase1/.lake/

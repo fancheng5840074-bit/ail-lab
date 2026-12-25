@@ -1,0 +1,23 @@
+{
+  "architecture": "AMD64",
+  "jobs": 1,
+  "lean": "Lean (version 4.28.0-rc1, x86_64-w64-windows-gnu, commit 3b0f2862196c6a8af9eb0025ee650252694013dd, Release)",
+  "lean_commit": "3b0f2862196c6a8af9eb0025ee650252694013dd",
+  "lean_threads": 2,
+  "mode": "controls",
+  "platform": "Windows",
+  "python": "3.11.5",
+  "sha256": {
+    "Inspect.lean": "16ef5916e60a2c11736bc05904a951e5073c01a2ef443762cb4fcb74322b9d83",
+    "config.json": "f670c7e55e21d41026c0258773df6e4cb34935bb4c9bed556f08ac64008aae77",
+    "environment.json": "6f75d8ad912ea57c99222a6831bb19e5fed62e28f1e77d99c60111f177e705ee",
+    "fixtures/Task.lean": "23c787a993849fa6fa4391713ebb36b54bd4472482719d0f103673623f4f6099",
+    "fixtures/cases.json": "135522073d7bb2c7a9361a6afb843ad9a041b3710c6fac530a2ca4f06b28e856",
+    "freeze.py": "0e7d20e8a63578ddd11e26755005a984c45853490e268aed75236ce9a814909d",
+    "frozen/evaluation/manifest.json": "44e63e76e2690e0d4c232136769637b5e805f0cf0ab47cda26bc31947a8cad42",
+    "frozen/tasks.jsonl": "f31421e154e8ce908a3c3222dd1254a9cf1d563053886bb6b2fafa1217d0bae3",
+    "protocol.md": "44e0e12b80198fb8d0889f1ec271c042bdd2178cc37610957ebc9477fb7e2dfb",
+    "validator.py": "e43242d9bf36b0b360803c388bf3554fac149c9a84178ab4f9b887c102270492"
+  },
+  "timeout_s": 600
+}

@@ -1,0 +1,29 @@
+{
+  "controls": {
+    "dependency_changed": 2,
+    "forbidden_axiom": 5,
+    "invalid_submission": 2,
+    "missing_target": 1,
+    "proof_compile_error": 1,
+    "target_changed": 2,
+    "template_ok": 1,
+    "verified": 2
+  },
+  "controls_matching_expectation": 16,
+  "evidence_sha256": {
+    "checks.jsonl": "28e2bdd9639e38389504d1bdd44ef65343b20e20c416d0fc8d945f548fa56fed",
+    "controls_environment.json": "72a72bec2df47c84f135821956353b8982fb2761fe8d6c20cbc0230e8bf01c25",
+    "negative_003.json": "4ddb4b01d36ef3d2c45b8ff54c54e8c966e890bb017f6f118e1c82ccc74624df",
+    "preflight.jsonl": "423a17340521dc5e89a62246b600d165c7258588a0028367a39ab0439638f3c9",
+    "preflight_environment.json": "ab3ae047af78021acab05ff71b56bca349c59295b8272ea9291c3ac47dc0b981"
+  },
+  "preflight_counts": {
+    "template_ok": 50
+  },
+  "preflight_exceptions": {},
+  "public_003_placeholder": "forbidden_axiom",
+  "scope": "Templates and development controls only. No P0-P3 proof experiment.",
+  "source_hash": "f31421e154e8ce908a3c3222dd1254a9cf1d563053886bb6b2fafa1217d0bae3",
+  "tasks": 50,
+  "vsr": null
+}

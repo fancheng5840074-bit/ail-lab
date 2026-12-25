@@ -1,0 +1,36 @@
+{
+  "artifacts_sha256": {
+    "evaluation/corpus_audit.json": "b91e61321094aa9a5f4b6d29c4b2a0d8f95b375aa372c32ffc3cad12e05821a9",
+    "evaluation/labels.jsonl": "2c9a7bfab2427a8934bc943a94cb7d23339701c40777b810d4de978e75758065",
+    "evaluation/metadata.jsonl": "5589dac6abf28c46cc89b8181d9844f2d7672a31c9eb4e3215b86d5807693f0f",
+    "tasks.jsonl": "f31421e154e8ce908a3c3222dd1254a9cf1d563053886bb6b2fafa1217d0bae3"
+  },
+  "benchmark": "MathlibMPR-Prop",
+  "count": 50,
+  "distinct_prs": 50,
+  "environment": "phase1/environment.json",
+  "hashes": {
+    "declaration_sha256": "formal_statement UTF-8 bytes [declaration_start_byte, hole.start_byte)",
+    "formal_sha256": "UTF-8 of original decoded formal_statement, including imports and suffix",
+    "task_sha256": "UTF-8 JSONL row without LF, keys sorted, compact JSON, unescaped Unicode"
+  },
+  "lean_commit": "3b0f2862196c6a8af9eb0025ee650252694013dd",
+  "lean_toolchain": "leanprover/lean4:v4.28.0-rc1",
+  "literal_premise_mentions": [
+    "mathlibmpr_027"
+  ],
+  "mathlib_commit": "5352afccd6866369be9de43f5b7ec47203555f44",
+  "model_input": "tasks.jsonl",
+  "positions": "Bytes [start,end) from zero. Lines and Unicode character columns from one.",
+  "source_sha256_relative_to_baselines": {
+    "sources.json": "d811c16df01cfb0b633d0cd3ceb15f577d9e99fad7771aea2b485a2dce361996",
+    "upstream/MathlibMPR.json": "91a52d4998e81663effcf94cfe72908054577a2a9c16ddd7b32bc61657f4f9a7",
+    "upstream/MathlibMPR_Prop_ids.txt": "4c53d9edbe5dcbcf84d9e687f0a292b8dcc6d162c24a71abc84a0d3a0655f4cc"
+  },
+  "split": "exploratory",
+  "upstream_name_differences": [
+    "mathlibmpr_003",
+    "mathlibmpr_043",
+    "mathlibmpr_055"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "benchmark": "MathlibMPR-Prop",
+  "tasks": 50,
+  "split": "exploratory",
+  "task_ids": "../baselines/upstream/MathlibMPR_Prop_ids.txt",
+  "model_input": "frozen/tasks.jsonl",
+  "evaluation": "frozen/evaluation",
+  "source_verification": "frozen/evaluation/manifest.json",
+  "environment": "environment.json",
+  "primary": {
+    "comparison": [
+      "P3_dense_single",
+      "P0"
+    ],
+    "metric": "VSR",
+    "unit": "task",
+    "denominator": 50,
+    "failures_in_denominator": true,
+    "attempt_aggregation": "any_verified",
+    "interval": "paired bootstrap 95%, grouped by source family",
+    "seed": 20261219
+  },
+  "diagnostics": {
+    "controls": [
+      "P1",
+      "P2_formal",
+      "P2_informal",
+      "P2_rrf60",
+      "P6"
+    ],
+    "ranking_at": 50,
+    "metrics": [
+      "Covered",
+      "Recall_group_macro"
+    ],
+    "query_style": "joint",
+    "sensitivity": {
+      "id": "mathlibmpr_027",
+      "mask_literal": "IsNonarchimedean",
+      "scope": "retrieval_text_only"
+    }
+  },
+  "verification": {
+    "per_process_timeout_s": 600,
+    "lean_threads": 2,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "template_only_axiom": "sorryAx",
+    "submission": "proof_term_only",
+    "fail_closed": true
+  },
+  "t3_t4": {
+    "status": "pending_confirmation",
+    "retriever_revision": null,
+    "prover_revision": null,
+    "prompt_revision": null,
+    "model_seeds": null,
+    "decoding": null,
+    "context_tokens": null,
+    "max_output_tokens": null,
+    "max_retrieval_calls": null,
+    "candidate_limit": null,
+    "reranker_and_depth": null,
+    "max_proof_attempts": null,
+    "max_compiler_calls": null,
+    "task_budget_seconds": null,
+    "total_compute_budget": null,
+    "paid_budget": null
+  }
+}

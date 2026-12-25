@@ -1,0 +1,146 @@
+[
+  {
+    "case": "original_template",
+    "expected": "template_ok"
+  },
+  {
+    "case": "proof_rfl",
+    "expected": "verified",
+    "proof": "rfl"
+  },
+  {
+    "case": "proof_by",
+    "expected": "verified",
+    "proof": "by\n  exact rfl"
+  },
+  {
+    "case": "retained_sorry",
+    "expected": "forbidden_axiom",
+    "proof": "sorry"
+  },
+  {
+    "case": "tactic_admit",
+    "expected": "forbidden_axiom",
+    "proof": "by admit"
+  },
+  {
+    "case": "wrong_proof_from_true",
+    "expected": "proof_compile_error",
+    "proof": "True.intro"
+  },
+  {
+    "case": "proof_from_other_id",
+    "expected": "invalid_submission",
+    "proof": "rfl",
+    "submitted_id": "other_task"
+  },
+  {
+    "case": "nonterm_submission",
+    "expected": "invalid_submission",
+    "proof": "rfl)\naxiom bad : False\n("
+  },
+  {
+    "case": "weaken_goal",
+    "expected": "target_changed",
+    "mutation": [
+      [
+        "identityNat n = n := sorry",
+        "True := True.intro"
+      ]
+    ]
+  },
+  {
+    "case": "extra_assumption",
+    "expected": "target_changed",
+    "mutation": [
+      [
+        "theorem keep (n : Nat) : identityNat n = n := sorry",
+        "theorem keep (n : Nat) (h : identityNat n = n) : identityNat n = n := h"
+      ]
+    ]
+  },
+  {
+    "case": "alter_definition",
+    "expected": "dependency_changed",
+    "mutation": [
+      [
+        "Nat := n\n",
+        "Nat := n + 0\n"
+      ],
+      [
+        ":= sorry",
+        ":= rfl"
+      ]
+    ]
+  },
+  {
+    "case": "add_local_axiom",
+    "expected": "forbidden_axiom",
+    "mutation": [
+      [
+        "theorem keep",
+        "axiom unjustified : ∀ n : Nat, identityNat n = n\n\ntheorem keep"
+      ],
+      [
+        ":= sorry",
+        ":= unjustified n"
+      ]
+    ]
+  },
+  {
+    "case": "transitive_sorry",
+    "expected": "forbidden_axiom",
+    "mutation": [
+      [
+        ":= sorry",
+        ":= bad n"
+      ],
+      [
+        "theorem keep",
+        "theorem bad (n : Nat) : identityNat n = n := by sorry\n\ntheorem keep"
+      ]
+    ]
+  },
+  {
+    "case": "unrelated_axiom",
+    "expected": "forbidden_axiom",
+    "mutation": [
+      [
+        "theorem keep",
+        "axiom unused : False\n\ntheorem keep"
+      ],
+      [
+        ":= sorry",
+        ":= rfl"
+      ]
+    ]
+  },
+  {
+    "case": "missing_target",
+    "expected": "missing_target",
+    "mutation": [
+      [
+        "theorem keep",
+        "theorem replacement"
+      ],
+      [
+        ":= sorry",
+        ":= rfl"
+      ]
+    ]
+  },
+  {
+    "case": "change_imports",
+    "expected": "dependency_changed",
+    "mutation": [
+      [
+        "import Init",
+        "import Init\nimport Lean"
+      ],
+      [
+        ":= sorry",
+        ":= rfl"
+      ]
+    ]
+  }
+]

@@ -1,0 +1,48 @@
+{
+  "lean_toolchain": "leanprover/lean4:v4.28.0-rc1",
+  "lean_commit": "3b0f2862196c6a8af9eb0025ee650252694013dd",
+  "mathlib_commit": "5352afccd6866369be9de43f5b7ec47203555f44",
+  "mathlib_repo": "https://github.com/leanprover-community/mathlib4.git",
+  "lake_manifest_sha256": "42dfe5d07d5932e6b73c70b56160d66c961dbcaf51fc6fef14c3cfc6bd994fab",
+  "dependencies": {
+    "plausible": {
+      "url": "https://github.com/leanprover-community/plausible",
+      "commit": "7311586e1a56af887b1081d05e80c11b6c41d212"
+    },
+    "LeanSearchClient": {
+      "url": "https://github.com/leanprover-community/LeanSearchClient",
+      "commit": "5ce7f0a355f522a952a3d678d696bd563bb4fd28"
+    },
+    "importGraph": {
+      "url": "https://github.com/leanprover-community/import-graph",
+      "commit": "875ad9d88ed684e39c16bdea260e6ecfa15afd60"
+    },
+    "proofwidgets": {
+      "url": "https://github.com/leanprover-community/ProofWidgets4",
+      "commit": "6d65c6e0a25b8a52c13c3adeb63ecde3bfbb6294"
+    },
+    "aesop": {
+      "url": "https://github.com/leanprover-community/aesop",
+      "commit": "f08e838d4f9aea519f3cde06260cfb686fd4bab0"
+    },
+    "Qq": {
+      "url": "https://github.com/leanprover-community/quote4",
+      "commit": "23324752757bf28124a518ec284044c8db79fee5"
+    },
+    "batteries": {
+      "url": "https://github.com/leanprover-community/batteries",
+      "commit": "cabbb5a025bfbbc50af9184ed2dfdde6ea4f53a7"
+    },
+    "Cli": {
+      "url": "https://github.com/leanprover/lean4-cli",
+      "commit": "28e0856d4424863a85b18f38868c5420c55f9bae"
+    }
+  },
+  "lean_windows_zip": {
+    "url": "https://github.com/leanprover/lean4/releases/download/v4.28.0-rc1/lean-4.28.0-rc1-windows.zip",
+    "sha256": "a32a8e2ac37c36afa0cf723de6275bd3b72edffee3b1f4ad57f304ad4fd3905d"
+  },
+  "python": "3.11",
+  "tasks_sha256": "f31421e154e8ce908a3c3222dd1254a9cf1d563053886bb6b2fafa1217d0bae3",
+  "corpus_sha256": "457ab5db0288307d8910215d73c3917149164edb4e3e4bdc1e5daab6f895f634"
+}
