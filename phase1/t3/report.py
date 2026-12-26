@@ -14,8 +14,9 @@ import numpy as np
 from .archive import validate_trace
 from .corpus import BASE, HERE, records, save, sha
 from .prepare import frozen_ok, key, plan_data, prop_ids, rows_and_masks
+from .plot import draw
 from retrieval_baseline import MODES, pm, sm
-from score import evaluate, save_csv
+from score import QR_LITERAL_NAMES, bare_qr_name, evaluate, save_csv
 
 RESULTS = HERE / "results"
 LEXICAL = BASE / "results/ranks.jsonl"
@@ -26,7 +27,8 @@ def checked_rank(item, question, method):
         raise ValueError("wrong method, order or query")
     result = item["retrieved"]
     if (type(result) is not list or len(result) > 100 or
-            any(type(s) is not str or not s or s.strip() != s or "::" in s for s in result)
+            any(type(s) is not str or not s or s.strip() != s
+                or ("::" in s and (question["task"] != "QR" or not bare_qr_name(s))) for s in result)
             or len(result) != len(set(result)) or question["exclude"] in result):
         raise ValueError("bad names or self-match")
     return result
@@ -83,6 +85,15 @@ def load_evidence(dest, full_corpus=False):
                                   or check["max_length"] != z[column].max()
                                   or check["truncated"] != np.count_nonzero(z[removed])):
             raise ValueError("inconsistent reference tokenization: " + mode)
+    check = info.get("token_checks", {}).get("rank")
+    if check is not None:
+        totals = resource_summary(z, len(rows))
+        for recorded, computed in (("processed_tokens", "rank_processed_tokens"),
+                                   ("total_tokens", "pair_tokens")):
+            if check[recorded] != sum(s[computed] for s in totals.values()):
+                raise ValueError("reference token count: " + recorded)
+    if info["pool_check"]["scores"] != z["cosine"].size:
+        raise ValueError("unverified candidate scores")
     dense, rr = plan["methods"]
     by_id, by_name = {}, {}
     for i, q in enumerate(rows + masks):
@@ -93,6 +104,8 @@ def load_evidence(dest, full_corpus=False):
         raise ValueError("distinct candidate count")
     if full_corpus:
         names = [".".join(r["name"]) for r in records()]
+        if {i: n for i, n in enumerate(names) if "::" in n} != QR_LITERAL_NAMES:
+            raise ValueError("QR literal name table drift")
         if len(names) != plan["documents"] or any(names[i] != name for i, name in by_id.items()):
             raise ValueError("corpus mismatch")
     return plan, rows, masks, cache, masked, z
@@ -245,6 +258,7 @@ def rescore(dest, out, full_corpus=False):
     official(dest, out)
     summary = more_tables(plan, rows, masks, cache, masked, set(prop_ids()), out)
     save(out / "resources.json", resource_summary(z, len(rows)))
+    draw(out)
     return summary
 
 

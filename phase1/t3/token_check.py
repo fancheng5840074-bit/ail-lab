@@ -8,7 +8,7 @@ import numpy as np
 
 from .corpus import PREFIX, SUFFIX, pair, prompt, records, represent, save, sha
 from .dev import QUESTION
-from .native import Engine
+from .native import Engine, shared_length
 
 EXPECTED = {
     # Qwen/Qwen3-Embedding-8B@1d8ad4ca9b3dd8059ad90a75d4983776a23d44af
@@ -42,6 +42,7 @@ def compare(root, mode):
         cap -= len(prefix) + len(suffix)
     digest = hashlib.sha256()
     count, mismatches, dropped, max_tokens = 0, [], 0, 0
+    processed, total, group = 0, 0, []
     if mode == "dev":
         docs = [represent(r) for r in itertools.islice(records(), 100)] + [" sample" * 3000]
         samples = ((QUESTION, d) for d in docs)
@@ -69,9 +70,21 @@ def compare(root, mode):
             count += 1
             max_tokens = max(max_tokens, len(actual))
             dropped += int(cut > 0)
+            if mode == "rank":
+                group.append(expected)
+                total += len(expected)
+                if len(group) == plan["reranker"]["depth"]:
+                    processed += sum(map(len, group)) - (len(group) - 1) * shared_length(group)
+                    group.clear()
+                    if count % 10000 == 0:
+                        print(count, "pairs checked", len(mismatches), "differences", flush=True)
     result = dict(reference=EXPECTED[model], version=tokenizers.__version__, mode=mode, n=count,
                   mismatches=len(mismatches), examples=mismatches[:10], truncated=dropped,
                   max_length=max_tokens, ids_sha256=digest.hexdigest())
+    if mode == "rank":
+        if group:
+            raise ValueError("incomplete candidate group")
+        result.update(processed_tokens=processed, total_tokens=total)
     print(result)
     save(root / f"tokens_{mode}.json", result)
     if mismatches:

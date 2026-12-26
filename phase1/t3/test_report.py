@@ -9,6 +9,7 @@ import numpy as np
 
 from .archive import permutation, validate_trace, write_rankings
 from .prepare import plan_data
+from .plot import ticks
 from .report import (check_mapping, checked_rank, decode, key, metrics, paired,
                      resource_summary, transitions)
 
@@ -43,6 +44,14 @@ class TestReports(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     decode(path, [self.q], ["a"])
 
+    def test_qr_notation_is_literal(self):
+        question = dict(self.q, task="QR", exclude=None)
+        item = dict(self.item, task="QR", retrieved=["Multiset.term_::ₘ_", "NzsNum.term_::_"])
+        self.assertEqual(checked_rank(item, question, "a"), item["retrieved"])
+        for name in ("Mathlib::foo", "foo::5", "Multiset.term_::ₘ_::2", "Other.term_::_"):
+            with self.assertRaises(ValueError):
+                checked_rank(dict(item, retrieved=[name]), question, "a")
+
     def test_stable_prefix_evidence(self):
         prob = np.array([.4, .4, .9])
         self.assertEqual(permutation(prob, 4), [2, 0, 1, 3])
@@ -71,6 +80,15 @@ class TestReports(unittest.TestCase):
         np.testing.assert_array_equal(bounds, [[0., 0.]])
         self.assertEqual(transitions(np.array([1, 2, 3]), np.array([1, 0, 4])),
                          dict(better=1, worse=1, same=1))
+
+    def test_chart_units_include_zero(self):
+        for lo, hi in ((-.12, -.10), (.25, .51), (0., 0.), (-.03, .12)):
+            for factor in (1, 100):
+                axis = ticks([dict(lo=lo, hi=hi)], factor)
+                self.assertIn(0, axis)
+                self.assertLess(axis[0], axis[-1])
+                self.assertLessEqual(axis[0], lo * factor)
+                self.assertGreaterEqual(axis[-1], hi * factor)
 
     def test_trace(self):
         plan = plan_data()

@@ -121,7 +121,7 @@ def archive(root, dest):
     rows, masks = rows_and_masks(plan)
     frozen_ok(rows, plan)
     info = {f: json.loads((root / (f + ".json")).read_bytes()) for f in (
-        "corpus_check", "input_check", "rank_check", "embedding_check", "search",
+        "corpus_check", "input_check", "rank_check", "embedding_check", "search", "pool_check",
         "encode_run", "search_run", "rerank_run")}
     checks = info["input_check"]
     if (checks["plan_sha256"] != sha(HERE / "plan.json")

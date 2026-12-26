@@ -5,6 +5,27 @@ from pathlib import Path
 import numpy as np
 from retrieval_baseline import OUT,queries,pm,sm,KS,STYLE
 
+# Complete list of *literal* names containing :: in the pinned Mathlib JSONL.
+# Keys are zero-based row numbers, checked against the corpus by the T3 audit.
+# These names denote Lean notation declarations. Do not parse them as doc IDs.
+QR_LITERAL_NAMES = {
+    130069: 'Multiset.term_::ₘ_',
+    138518: 'NzsNum.term_::_',
+    165062: 'SNum.term_::_',
+    176648: "Stream'.term_::_",
+    184004: 'Sym.term_::_',
+    184005: 'Sym.term_::ₛ_',
+    187347: 'TypeVec.term_:::_',
+    187348: 'TypeVec.term_:::__1',
+    190863: 'Vector3.term_::_',
+    243240: 'List.Vector.term_::ᵥ_',
+    306596: 'Mathlib.Tactic.FieldSimp.NF.term_::ᵣ_',
+    307092: 'Mathlib.Tactic.Module.NF.term_::ᵣ_',
+}
+
+def bare_qr_name(name):
+    return '::' not in name or name in QR_LITERAL_NAMES.values()
+
 def save_csv(p,rows):
     with p.open('w',encoding='utf-8-sig',newline='') as f:
         w=csv.DictWriter(f,fieldnames=list(rows[0]))
@@ -51,7 +72,7 @@ def evaluate(path,dest):
                 raise ValueError('at most 100 nonempty declaration names')
             if key[0]=='MPR':
                 ret=[pm.short_name(s) for s in ret]
-            elif any('::' in s for s in ret):
+            elif any(not bare_qr_name(s) for s in ret):
                 raise ValueError('use bare full declaration names for QR')
             if look[key]['exclude'] in ret: raise ValueError('self match')
             cache[m][key]=ret
