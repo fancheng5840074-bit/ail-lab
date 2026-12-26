@@ -1,0 +1,9 @@
+﻿id,method,input,overlap50,Covered@50,Recall_group@50,pool
+mathlibmpr_027,qwen8_dense,original,50,0,0.6666666666666666,0
+mathlibmpr_027,qwen8_dense,masked,47,0,0.6666666666666666,0
+mathlibmpr_027,qwen8_rerank06,original,50,0,0.6666666666666666,0
+mathlibmpr_027,qwen8_rerank06,masked,45,0,0.6666666666666666,0
+mathlibmpr_036,qwen8_dense,original,50,0,0.5,0
+mathlibmpr_036,qwen8_dense,masked,49,0,0.5,0
+mathlibmpr_036,qwen8_rerank06,original,50,0,0.5,0
+mathlibmpr_036,qwen8_rerank06,masked,48,0,0.5,0

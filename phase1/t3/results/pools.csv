@@ -1,0 +1,7 @@
+﻿slice,metric,n,absent,below,both,gained,lost
+QR_shared,Recall@10,810,140,99,422,31,118
+QR_full,Recall@10,946,204,109,472,33,128
+MPR_joint,Covered@50,69,44,3,19,2,1
+Prop_joint,Covered@50,50,34,3,10,2,1
+MPR_natural,Covered@50,69,46,3,16,2,2
+Prop_natural,Covered@50,50,36,2,8,2,2

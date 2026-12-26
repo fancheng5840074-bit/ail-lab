@@ -4,7 +4,7 @@
 
 AIL Lab 用可复跑的实验拆解这个问题。当前处于建立基线的第一阶段。研究计划覆盖知识表示、需求建模、Transformer 检索、证明组合和工程评估。
 
-[研究框架与实施方案](研究框架与第一阶段实施方案.md) · [T1/T2 预检与验收](phase1/README.md) · [公共基线](baselines/README.md) · [排程证书](CERTIFICATES.md) · [后续对照实验](baselines/ROADMAP.md)
+[研究框架与实施方案](研究框架与第一阶段实施方案.md) · [T1/T2 预检与验收](phase1/README.md) · [T3 神经检索](phase1/t3/README.md) · [公共基线](baselines/README.md) · [排程证书](CERTIFICATES.md) · [后续对照实验](baselines/ROADMAP.md)
 
 ## 从一个例子开始
 
@@ -32,7 +32,7 @@ python -X utf8 reproduce.py --check-only
 | 实验 | 已获得的证据 | 可复查材料 |
 |---|---|---|
 | AIL/0.1 排程 | 两类任务、六种目标。1,200 个小实例与穷举一致。首批 48 个范围内问题上，小型 Transformer 的平均 Top-1 为 38.33%，字符岭回归为 81.25% | [知识卡](library.ail.json)、[实验约定](PROTOCOL.md)、[归档结果](results/summary.json) |
-| Mathlib 检索 | 在 310,579 条声明上比较词法索引与融合。69 道联合题面的完整路线覆盖数分别为 15、13、15 | [评测说明](baselines/README.md)、[逐题结果](baselines/results/per_query.csv) |
+| Mathlib 检索 | 同一份 310,579 条声明的知识库上，单次稠密检索在 810 个问法中有 540 个在前十名命中。69 道联合题面的完整路线覆盖数为稠密 20、重排 21 | [词法基线](baselines/README.md)、[五组结果](phase1/t3/results/summary.csv)、[逐题差异](phase1/t3/results/mpr_detail.csv) |
 | 来源和应用验收 | 核对四组论文登记，复核有理线性规划和公开矩阵分解 | [来源](baselines/evidence/README.md)、[优化](baselines/optimization/README.md)、[矩阵](baselines/alpha/README.md) |
 
 这些实验使用不同题目。检索覆盖不能说明已证明原题，Python 实例检查也不能替代 Lean 证明重放。
@@ -41,12 +41,25 @@ python -X utf8 reproduce.py --check-only
 
 T1 已冻结 [MathlibMPR-Prop 的 50 道题](phase1/frozen/tasks.jsonl)、评分标签、工具链和评测协议。T2 在 Lean 4.28.0-rc1 上完成 **50/50 道原题模板预检**。[16 个开发对照](phase1/results/checks.jsonl)全部符合预期，真实题 003 的占位证明也被拒绝。详见[逐题预检](phase1/results/preflight.jsonl)和[验收范围](phase1/README.md)。
 
-预检允许原模板有证明空位。模型解题率仍未测，下一步是接入预训练检索对照。仅检查本轮归档时，使用 Python 3.11 标准库即可。
+**T3 已完成。** 复用 LeanSearch v2 的语料、预计算向量、检索提示及评分函数，在本地 CPU 上用 Qwen3-Embedding-8B 量化版查询，再用 Qwen3-Reranker-0.6B 量化版对同一批候选重排。每种方法评估 1,084 条查询。
+
+| 方法 | QR 共同集 nDCG@10 | QR 前十命中 | MPR 完整路线覆盖@50 | 其中 Prop 覆盖@50 |
+|---|---:|---:|---:|---:|
+| 签名 BM25 | 0.1843 | 190/810 | 15/69 | 9/50 |
+| 描述 BM25 | 0.2007 | 238/810 | 13/69 | 8/50 |
+| RRF 融合 | 0.1926 | 218/810 | 15/69 | 8/50 |
+| 稠密检索 | **0.4955** | **540/810** | 20/69 | 11/50 |
+| 稠密检索加轻量重排 | 0.3939 | 453/810 | 21/69 | 12/50 |
+
+轻量重排让 QR 前十净减少 87 个命中。MPR 按联合题面计分，重排仅净增 1 道完整覆盖，配对差的 95% 区间包含零。**44/69 题的候选池里本就缺少完整标注路线**，即使把这 100 个候选重新排序也无法补齐。详见[实验报告与个案](phase1/t3/README.md)和[复算步骤](phase1/t3/REPRODUCE.md)。
+
+预检允许原模板有证明空位。模型解题率仍未测。T4 将按原约定比较单次稠密检索 P3 与无外部检索 P0 的原题证明通过率。以下四条命令仅需 Python 3.11 标准库，可检查 T1/T2 冻结与验收、归档记录和 T3 检索主表。
 
 ```sh
 python -X utf8 phase1/freeze.py --check
 python -X utf8 -m unittest -v phase1.test_freeze phase1.test_validator
 python -X utf8 phase1/audit_results.py
+python -X utf8 phase1/t3/verify.py
 ```
 
 ## 复现公共检索

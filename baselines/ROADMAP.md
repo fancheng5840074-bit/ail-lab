@@ -12,7 +12,7 @@
 | [Palomar](https://palomar-registry.org/llms.txt) | 已保存四份版本化记录，绑定源提交和 Challenge 摘要值 | 在隔离环境按[官方命令](https://github.com/PalomarRegistry/PalomarDatabaseTools#reproducing-an-entry)重放原证明，独立记录构建失败、未重放、检查失败。默认重放仅跑 Lean 内核 |
 | [Lean](https://lean-lang.org/doc/reference/latest/ValidatingProofs/) | 已核对四份声明文件的哈希，使用 Lean 签名作检索文本 | 目标与答案分存，锁定工具链、定义、允许公理，用 [Comparator](https://github.com/leanprover/comparator) 对照原任务。题目模板可留证明空位，提交的证明不得依赖占位公理 |
 | [LeanDojo-v2](https://github.com/lean-dojo/LeanDojo-v2) 与 [ReProver](https://github.com/lean-dojo/ReProver) | 规划为局部证明状态对照。两者有版本差异，不能假定接口兼容 | 先按原仓库的 random 与 novel_premises 划分复现单步召回。之后在同一快照导出可见引理与证明状态，仅在当前目标卡住时补查 |
-| [LeanSearch v2](https://github.com/frenzymath/LeanSearch-v2) | 复用完整 JSONL、两组标注、共同子集和原始评分函数 | 对照仅稠密检索、加重排、规划后多次检索。公开 API 重排使用 4B，论文用 8B，分别报告 |
+| [LeanSearch v2](https://github.com/frenzymath/LeanSearch-v2) | 复用完整 JSONL、已发布的 8B 文档向量、两组标注、提示与原始评分函数。已完成 [T3 CPU 稠密检索与 0.6B 重排](../phase1/t3/README.md) | T4 保留单次稠密检索为 P3 主组。多轮规划、不同候选深度及论文的 8B 重排另列 |
 | [CvxLean](https://github.com/verified-optimization/CvxLean) 与 [Lean LP](https://github.com/leanprover/lp) | 复用根号优化例与有理线性规划例，手工论证并用 Python 独立复核 | CvxLean 验模型变换，Lean LP 验有理线性规划的实例证书。前者的通用锥规划输出不能直接交给后者，只有能保持语义地映射为有理 LP 的子集才接通 |
 | [AlphaEvolve](https://github.com/google-deepmind/alphaevolve) | 官方 32 项公开矩阵分解和独立整数验算 | 用固定维数、系数域和检查器，比较随机样例、无检索生成、同预算检索辅助生成。公开最小实现与 Google 内部生产版分列。此次只核验公开结果 |
 

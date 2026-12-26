@@ -4,6 +4,8 @@
 
 [后续基线与消融设计](ROADMAP.md) · [首轮实验约定](PLAN.md) · [上游版本清单](sources.json) · [逐条排名](results/ranks.jsonl) · [逐题判定](results/per_query.csv)
 
+**T3 补充实验**　在下述同一库和同一批查询上，已增加[预训练稠密检索与轻量重排](../phase1/t3/README.md)。共同集 nDCG@10 分别为 0.4955 和 0.3939，联合题面完整覆盖@50 分别为 20/69 和 21/69。五种方法可从[同口径主表](../phase1/t3/results/summary.csv)与[配对区间](../phase1/t3/results/contrasts.csv)直接比较。以下保留首轮词法结果。
+
 ## 1　能否根据需求找到可用知识
 
 使用 [LeanSearch v2](https://github.com/frenzymath/LeanSearch-v2) 的 [Mathlib v4.28.0-rc1 JSONL](https://huggingface.co/datasets/FrenzyMath/lsv2-mathlib-v4.28.0-rc1-jsonl) 全量语料与两份原始评分模块，候选集有 **310,579 条不同名称的声明**。同一份语料分别按 Lean 名称加签名、英文名称加描述建立 BM25 索引，第三组对前两组各前 100 名进行 RRF 融合。索引不读取标注答案，评分按全名匹配。参数在 PLAN.md。下表为本地 CPU 实测值。
@@ -55,5 +57,7 @@ python -X utf8 alpha/verify.py
 ```json
 {"task":"QR","id":"O1","style":"q1c_natural","method":"new_model","retrieved":["Lattice"]}
 ```
+
+T3 从语料核对出 12 个合法声明名本身含 `::`。QR 的[输入校验](score.py)按完整名称放行这些已核对的条目，继续拒绝文档编号。用旧排名重新生成的四份评分文件与已保存结果完全一致。在仓库根目录执行 `python -X utf8 -m phase1.t3.report --corpus` 可核对 12 个名称对应的原始行和神经检索归档。
 
 上游 7 个原文件放在 upstream 中，遵守 [上游许可](upstream/LICENSE)。sources.json 提供内容散列、语料固定地址及 Git blob 标识。检索脚本使用官方指标函数，额外的 RRF、诊断、工程验算由本项目实现。检索成绩没有合并此前的六分类合成练习。

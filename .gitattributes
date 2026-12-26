@@ -10,3 +10,5 @@
 /examples/home.proof.json -text
 # T1/T2 manifests and their inputs are checked as bytes.
 /phase1/** -text
+# Keep the original csv.writer CRLF records for byte-identical T3 replays.
+/phase1/t3/results/*.csv -text whitespace=cr-at-eol

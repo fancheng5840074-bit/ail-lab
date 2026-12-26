@@ -139,6 +139,8 @@ def archive(root, dest):
     write_rankings(dest / "masked.jsonl.gz", masks, len(rows), names, z, plan)
     np.savez_compressed(dest / "trace.npz", **z)
     info["attempts"] = jsonl(root / "attempts.jsonl")
+    if (root / "cache_check.json").exists():
+        info["cache_check"] = json.loads((root / "cache_check.json").read_bytes())
     if (root / "perf0.jsonl").exists():
         info["development_speed_trials"] = jsonl(root / "perf0.jsonl")
     info["token_checks"] = {}

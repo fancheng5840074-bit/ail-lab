@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="478" viewBox="0 0 1220 478">
+<title>T3 检索方法在同一批查询上的差值和 95% 区间</title>
+<desc>左列按 171 条声明重采样，右列按 69 道题重采样。右侧数字为差值和区间端点。</desc>
+<rect width="1220" height="478" fill="#FFFFFF"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif">
+<text x="24.00" y="36" fill="#142C3B" text-anchor="start" font-size="25" font-weight="700">T3   同题配对差值与 95% 区间</text>
+<text x="24.00" y="68" fill="#415B6B" text-anchor="start" font-size="17" font-weight="400">点为平均差，横线为配对重采样区间。零线右侧表示前一种方法得分更高。</text>
+<text x="24.00" y="111" fill="#142C3B" text-anchor="start" font-size="19" font-weight="700">方法差值</text>
+<line x1="24.00" y1="127" x2="1196.00" y2="127" stroke="#CEDCE2" stroke-width="1"/>
+<rect x="18" y="367" width="1178" height="41" fill="#FFF3E6"/>
+<text x="238.00" y="111" fill="#142C3B" text-anchor="start" font-size="19" font-weight="700">QR 共同集  ·  nDCG@10 差值</text>
+<line x1="238.00" y1="128" x2="238.00" y2="408" stroke="#DFE7EA" stroke-width="1"/>
+<text x="238.00" y="429" fill="#415B6B" text-anchor="middle" font-size="14" font-weight="400">−0.2</text>
+<line x1="275.50" y1="128" x2="275.50" y2="408" stroke="#DFE7EA" stroke-width="1"/>
+<text x="275.50" y="429" fill="#415B6B" text-anchor="middle" font-size="14" font-weight="400">−0.1</text>
+<line x1="313.00" y1="128" x2="313.00" y2="408" stroke="#718A9A" stroke-width="2"/>
+<text x="313.00" y="429" fill="#415B6B" text-anchor="middle" font-size="14" font-weight="400">0</text>
+<line x1="350.50" y1="128" x2="350.50" y2="408" stroke="#DFE7EA" stroke-width="1"/>
+<text x="350.50" y="429" fill="#415B6B" text-anchor="middle" font-size="14" font-weight="400">0.1</text>
+<line x1="388.00" y1="128" x2="388.00" y2="408" stroke="#DFE7EA" stroke-width="1"/>
+<text x="388.00" y="429" fill="#415B6B" text-anchor="middle" font-size="14" font-weight="400">0.2</text>
+<line x1="425.50" y1="128" x2="425.50" y2="408" stroke="#DFE7EA" stroke-width="1"/>
+<text x="425.50" y="429" fill="#415B6B" text-anchor="middle" font-size="14" font-weight="400">0.3</text>
+<line x1="463.00" y1="128" x2="463.00" y2="408" stroke="#DFE7EA" stroke-width="1"/>
+<text x="463.00" y="429" fill="#415B6B" text-anchor="middle" font-size="14" font-weight="400">0.4</text>
+<text x="24.00" y="156" fill="#006F79" text-anchor="start" font-size="17" font-weight="600">稠密 − 签名 BM25</text>
+<text x="481.00" y="156" fill="#142C3B" text-anchor="start" font-size="16" font-weight="400">+0.311  [0.271, 0.354]</text>
+<line x1="414.78" y1="150" x2="445.62" y2="150" stroke="#006F79" stroke-width="3"/>
+<line x1="414.78" y1="145" x2="414.78" y2="155" stroke="#006F79" stroke-width="2"/>
+<line x1="445.62" y1="145" x2="445.62" y2="155" stroke="#006F79" stroke-width="2"/>
+<circle cx="429.71" cy="150" r="5" fill="#006F79"/>
+<text x="24.00" y="191" fill="#006F79" text-anchor="start" font-size="17" font-weight="600">稠密 − 描述 BM25</text>
+<text x="481.00" y="191" fill="#142C3B" text-anchor="start" font-size="16" font-weight="400">+0.295  [0.258, 0.336]</text>
+<line x1="409.66" y1="185" x2="438.84" y2="185" stroke="#006F79" stroke-width="3"/>
+<line x1="409.66" y1="180" x2="409.66" y2="190" stroke="#006F79" stroke-width="2"/>
+<line x1="438.84" y1="180" x2="438.84" y2="190" stroke="#006F79" stroke-width="2"/>
+<circle cx="423.57" cy="185" r="5" fill="#006F79"/>
+<text x="24.00" y="226" fill="#006F79" text-anchor="start" font-size="17" font-weight="600">稠密 − RRF</text>
+<text x="481.00" y="226" fill="#142C3B" text-anchor="start" font-size="16" font-weight="400">+0.303  [0.265, 0.345]</text>
+<line x1="412.20" y1="220" x2="442.43" y2="220" stroke="#006F79" stroke-width="3"/>
+<line x1="412.20" y1="215" x2="412.20" y2="225" stroke="#006F79" stroke-width="2"/>
+<line x1="442.43" y1="215" x2="442.43" y2="225" stroke="#006F79" stroke-width="2"/>
+<circle cx="426.60" cy="220" r="5" fill="#006F79"/>
+<text x="24.00" y="271" fill="#55479B" text-anchor="start" font-size="17" font-weight="600">重排 − 签名 BM25</text>
+<text x="481.00" y="271" fill="#142C3B" text-anchor="start" font-size="16" font-weight="400">+0.210  [0.176, 0.244]</text>
+<line x1="379.04" y1="265" x2="404.59" y2="265" stroke="#55479B" stroke-width="3"/>
+<line x1="379.04" y1="260" x2="379.04" y2="270" stroke="#55479B" stroke-width="2"/>
+<line x1="404.59" y1="260" x2="404.59" y2="270" stroke="#55479B" stroke-width="2"/>
+<circle cx="391.59" cy="265" r="5" fill="#55479B"/>
+<text x="24.00" y="306" fill="#55479B" text-anchor="start" font-size="17" font-weight="600">重排 − 描述 BM25</text>
+<text x="481.00" y="306" fill="#142C3B" text-anchor="start" font-size="16" font-weight="400">+0.193  [0.155, 0.232]</text>
+<line x1="370.97" y1="300" x2="400.09" y2="300" stroke="#55479B" stroke-width="3"/>
+<line x1="370.97" y1="295" x2="370.97" y2="305" stroke="#55479B" stroke-width="2"/>
+<line x1="400.09" y1="295" x2="400.09" y2="305" stroke="#55479B" stroke-width="2"/>
+<circle cx="385.46" cy="300" r="5" fill="#55479B"/>
+<text x="24.00" y="341" fill="#55479B" text-anchor="start" font-size="17" font-weight="600">重排 − RRF</text>
+<text x="481.00" y="341" fill="#142C3B" text-anchor="start" font-size="16" font-weight="400">+0.201  [0.167, 0.236]</text>
+<line x1="375.71" y1="335" x2="401.65" y2="335" stroke="#55479B" stroke-width="3"/>
+<line x1="375.71" y1="330" x2="375.71" y2="340" stroke="#55479B" stroke-width="2"/>
+<line x1="401.65" y1="330" x2="401.65" y2="340" stroke="#55479B" stroke-width="2"/>
+<circle cx="388.48" cy="335" r="5" fill="#55479B"/>
+<text x="24.00" y="393" fill="#9F420E" text-anchor="start" font-size="17" font-weight="600">重排 − 稠密</text>
+<text x="481.00" y="393" fill="#142C3B" text-anchor="start" font-size="16" font-weight="400">−0.102  [−0.139, −0.066]</text>
+<line x1="260.80" y1="387" x2="288.38" y2="387" stroke="#9F420E" stroke-width="3"/>
+<line x1="260.80" y1="382" x2="260.80" y2="392" stroke="#9F420E" stroke-width="2"/>
+<line x1="288.38" y1="382" x2="288.38" y2="392" stroke="#9F420E" stroke-width="2"/>
+<circle cx="274.88" cy="387" r="5" fill="#9F420E"/>
+<text x="730.00" y="111" fill="#142C3B" text-anchor="start" font-size="19" font-weight="700">MPR 联合题面  ·  覆盖率差（百分点）</text>
+<line x1="730.00" y1="128" x2="730.00" y2="408" stroke="#DFE7EA" stroke-width="1"/>
+<text x="730.00" y="429" fill="#415B6B" text-anchor="middle" font-size="14" font-weight="400">−5</text>
+<line x1="767.50" y1="128" x2="767.50" y2="408" stroke="#718A9A" stroke-width="2"/>
+<text x="767.50" y="429" fill="#415B6B" text-anchor="middle" font-size="14" font-weight="400">0</text>
+<line x1="805.00" y1="128" x2="805.00" y2="408" stroke="#DFE7EA" stroke-width="1"/>
+<text x="805.00" y="429" fill="#415B6B" text-anchor="middle" font-size="14" font-weight="400">5</text>
+<line x1="842.50" y1="128" x2="842.50" y2="408" stroke="#DFE7EA" stroke-width="1"/>
+<text x="842.50" y="429" fill="#415B6B" text-anchor="middle" font-size="14" font-weight="400">10</text>
+<line x1="880.00" y1="128" x2="880.00" y2="408" stroke="#DFE7EA" stroke-width="1"/>
+<text x="880.00" y="429" fill="#415B6B" text-anchor="middle" font-size="14" font-weight="400">15</text>
+<line x1="917.50" y1="128" x2="917.50" y2="408" stroke="#DFE7EA" stroke-width="1"/>
+<text x="917.50" y="429" fill="#415B6B" text-anchor="middle" font-size="14" font-weight="400">20</text>
+<line x1="955.00" y1="128" x2="955.00" y2="408" stroke="#DFE7EA" stroke-width="1"/>
+<text x="955.00" y="429" fill="#415B6B" text-anchor="middle" font-size="14" font-weight="400">25</text>
+<text x="973.00" y="156" fill="#142C3B" text-anchor="start" font-size="16" font-weight="400">+7.25  [−1.45, 17.39]</text>
+<line x1="756.63" y1="150" x2="897.93" y2="150" stroke="#006F79" stroke-width="3"/>
+<line x1="756.63" y1="145" x2="756.63" y2="155" stroke="#006F79" stroke-width="2"/>
+<line x1="897.93" y1="145" x2="897.93" y2="155" stroke="#006F79" stroke-width="2"/>
+<circle cx="821.85" cy="150" r="5" fill="#006F79"/>
+<text x="973.00" y="191" fill="#142C3B" text-anchor="start" font-size="16" font-weight="400">+10.14  [1.45, 20.29]</text>
+<line x1="778.37" y1="185" x2="919.67" y2="185" stroke="#006F79" stroke-width="3"/>
+<line x1="778.37" y1="180" x2="778.37" y2="190" stroke="#006F79" stroke-width="2"/>
+<line x1="919.67" y1="180" x2="919.67" y2="190" stroke="#006F79" stroke-width="2"/>
+<circle cx="843.59" cy="185" r="5" fill="#006F79"/>
+<text x="973.00" y="226" fill="#142C3B" text-anchor="start" font-size="16" font-weight="400">+7.25  [0.00, 15.94]</text>
+<line x1="767.50" y1="220" x2="887.07" y2="220" stroke="#006F79" stroke-width="3"/>
+<line x1="767.50" y1="215" x2="767.50" y2="225" stroke="#006F79" stroke-width="2"/>
+<line x1="887.07" y1="215" x2="887.07" y2="225" stroke="#006F79" stroke-width="2"/>
+<circle cx="821.85" cy="220" r="5" fill="#006F79"/>
+<text x="973.00" y="271" fill="#142C3B" text-anchor="start" font-size="16" font-weight="400">+8.70  [−1.45, 18.84]</text>
+<line x1="756.63" y1="265" x2="908.80" y2="265" stroke="#55479B" stroke-width="3"/>
+<line x1="756.63" y1="260" x2="756.63" y2="270" stroke="#55479B" stroke-width="2"/>
+<line x1="908.80" y1="260" x2="908.80" y2="270" stroke="#55479B" stroke-width="2"/>
+<circle cx="832.72" cy="265" r="5" fill="#55479B"/>
+<text x="973.00" y="306" fill="#142C3B" text-anchor="start" font-size="16" font-weight="400">+11.59  [1.45, 21.74]</text>
+<line x1="778.37" y1="300" x2="930.54" y2="300" stroke="#55479B" stroke-width="3"/>
+<line x1="778.37" y1="295" x2="778.37" y2="305" stroke="#55479B" stroke-width="2"/>
+<line x1="930.54" y1="295" x2="930.54" y2="305" stroke="#55479B" stroke-width="2"/>
+<circle cx="854.46" cy="300" r="5" fill="#55479B"/>
+<text x="973.00" y="341" fill="#142C3B" text-anchor="start" font-size="16" font-weight="400">+8.70  [0.00, 18.84]</text>
+<line x1="767.50" y1="335" x2="908.80" y2="335" stroke="#55479B" stroke-width="3"/>
+<line x1="767.50" y1="330" x2="767.50" y2="340" stroke="#55479B" stroke-width="2"/>
+<line x1="908.80" y1="330" x2="908.80" y2="340" stroke="#55479B" stroke-width="2"/>
+<circle cx="832.72" cy="335" r="5" fill="#55479B"/>
+<text x="973.00" y="393" fill="#142C3B" text-anchor="start" font-size="16" font-weight="400">+1.45  [−2.90, 7.25]</text>
+<line x1="745.76" y1="387" x2="821.85" y2="387" stroke="#9F420E" stroke-width="3"/>
+<line x1="745.76" y1="382" x2="745.76" y2="392" stroke="#9F420E" stroke-width="2"/>
+<line x1="821.85" y1="382" x2="821.85" y2="392" stroke="#9F420E" stroke-width="2"/>
+<circle cx="778.37" cy="387" r="5" fill="#9F420E"/>
+<line x1="24.00" y1="244" x2="1196.00" y2="244" stroke="#DFE7EA" stroke-width="1"/>
+<text x="24.00" y="462" fill="#415B6B" text-anchor="start" font-size="16" font-weight="400">QR 按 171 条声明抽样，MPR 按 69 道题抽样。均重采样 5,000 次，未校正多重比较。</text>
+</g></svg>
