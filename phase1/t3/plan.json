@@ -1,0 +1,55 @@
+{
+  "run_id": "t3-qwen3-cpu-v1",
+  "base_commit": "ced85407909f0a1adce9007a4489851c923d9bca",
+  "upstream_commit": "94f4888cbaf9f4322535755f86cbac690ec18080",
+  "assets_sha256": "a5a63266c1cca17e1146263bc402977b12433ffa7d7c18cead3bc70c34983fe2",
+  "frozen_tasks_sha256": "f31421e154e8ce908a3c3222dd1254a9cf1d563053886bb6b2fafa1217d0bae3",
+  "lexical_sha256": "81a756996da314c4388f56d06973125914f0140dcec0914e64c430123b47edeb",
+  "corpus_sha256": "457ab5db0288307d8910215d73c3917149164edb4e3e4bdc1e5daab6f895f634",
+  "documents": 310579,
+  "queries": 1084,
+  "query_source": "baselines/retrieval_baseline.py:queries()[i]['text']",
+  "slices": {"QR": 946, "QR_shared": 810, "MPR_joint": 69, "MPR_natural": 69, "Prop": 50},
+  "masks": [
+    {"id": "mathlibmpr_027", "style": "joint", "literal": "IsNonarchimedean", "count": 2},
+    {"id": "mathlibmpr_036", "style": "joint", "literal": "ContinuousLinearMap.toSpanSingleton", "count": 1}
+  ],
+  "mask_token": "[MASK]",
+  "methods": ["qwen8_dense", "qwen8_rerank06"],
+  "runtime": {"threads": 8, "slots": 1, "limit": 2048, "flash": 1},
+  "encoder": {
+    "asset": "Qwen3-Embedding-8B-Q8_0.gguf",
+    "prompt": "corpus.prompt",
+    "tokenizer_reference": "Qwen/Qwen3-Embedding-8B@1d8ad4ca9b3dd8059ad90a75d4983776a23d44af",
+    "eos": 151643, "pool": "last", "normalize": "L2", "truncation": "right before EOS"
+  },
+  "search": {
+    "index": "cuvs_index.bin",
+    "strategy": "exhaustive inner product on L2-normalized FP32 4096-vectors, FP64 accumulation rounded once to FP32",
+    "block": 8192, "k": 100, "ties": "ascending zero-based JSONL row",
+    "check_rows": [0, 473, 945, 946, 1083],
+    "mpr_exclusion": "verify zero exact target names in the pinned snapshot before inference, reject any self-match"
+  },
+  "reranker": {
+    "asset": "qwen3-reranker-0.6b-q8_0.gguf",
+    "prompt": "corpus.PREFIX + corpus.pair(query, corpus.represent(row)) + corpus.SUFFIX",
+    "depth": 100, "score": "yes probability from two-class GGUF softmax",
+    "ties": "ascending dense rank", "reuse": "identical token prefix within a query only",
+    "truncation": "right of body, retain prefix and suffix"
+  },
+  "evaluation": {
+    "primary": ["QR_shared:nDCG@10", "MPR_joint:Covered@50"],
+    "diagnostics": ["QR:Recall@10", "MPR:Recall_group@50", "MPR_natural", "Prop", "masks", "candidate ceilings"],
+    "contrasts": ["qwen8_dense - formal", "qwen8_dense - informal", "qwen8_dense - rrf60",
+                  "qwen8_rerank06 - formal", "qwen8_rerank06 - informal", "qwen8_rerank06 - rrf60",
+                  "qwen8_rerank06 - qwen8_dense"],
+    "seed": 20261219, "paired_bootstraps": 5000,
+    "clusters": {"QR": "declaration", "MPR": "question"},
+    "interval": "percentile 95%", "failures": "empty ranking, retain denominator"
+  },
+  "budget": {
+    "cpu_machine_wall_seconds": 72000, "downloads_plus_cache_bytes": 30000000000,
+    "remote_model_calls": 0, "paid": 0, "proof_attempts": 0,
+    "decoding": null, "training": false
+  }
+}

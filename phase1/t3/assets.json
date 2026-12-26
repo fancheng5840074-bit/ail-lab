@@ -1,0 +1,37 @@
+{
+  "metadata.pkl": {
+    "repo": "datasets/FrenzyMath/lsv2-mathlib-v4.28.0-rc1-cuvs",
+    "revision": "c3757ad6c491e1afa3cc293a61119f1ff31292a0",
+    "size": 324780832,
+    "sha256": "787ce11ebbea7a0bc2cada223fb0399a94126fd947e40d8b26ce0b34cae7ef15"
+  },
+  "texts.pkl": {
+    "repo": "datasets/FrenzyMath/lsv2-mathlib-v4.28.0-rc1-cuvs",
+    "revision": "c3757ad6c491e1afa3cc293a61119f1ff31292a0",
+    "size": 251406999,
+    "sha256": "b0fc635291154389dbdb1df9cc49b06f1d398a0963452f84d23016c7d12a32e8"
+  },
+  "cuvs_index.bin": {
+    "repo": "datasets/FrenzyMath/lsv2-mathlib-v4.28.0-rc1-cuvs",
+    "revision": "c3757ad6c491e1afa3cc293a61119f1ff31292a0",
+    "size": 5168036276,
+    "sha256": "b5f43868a9bcf154de8cc201166b2808c1e37ae2a853919071e1ededeb7acf0c"
+  },
+  "llama-b13712-bin-win-cpu-x64.zip": {
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13712/llama-b13712-bin-win-cpu-x64.zip",
+    "size": 27791311,
+    "sha256": "6581956c33d377e206cb29090cbc36266412b47c2e9a20f710739e7f1ab3957a"
+  },
+  "qwen3-reranker-0.6b-q8_0.gguf": {
+    "repo": "ggml-org/Qwen3-Reranker-0.6B-Q8_0-GGUF",
+    "revision": "a02f48bb4f057028298c21fa033da2b30d7742d5",
+    "size": 639153184,
+    "sha256": "22c9979ce4fbcdc5acdc310c6641c32797eff1aa980b8f7a2db8a8ea23429a48"
+  },
+  "Qwen3-Embedding-8B-Q8_0.gguf": {
+    "repo": "Qwen/Qwen3-Embedding-8B-GGUF",
+    "revision": "69d0e58a13e463cd99a9b83e3f5fee7c10265fab",
+    "size": 8047105824,
+    "sha256": "d20ddc71e8a5c4344f2343481e242233a997dc5eaff442427a945836c97b4deb"
+  }
+}

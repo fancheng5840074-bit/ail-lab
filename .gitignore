@@ -14,3 +14,9 @@ venv/
 Thumbs.db
 /phase1/runs/
 /phase1/.lake/
+# Scratch assets for the T3 CPU run live outside the repository.
+*.gguf
+*.gguf.part
+*.gguf.parts
+cuvs_index.bin*
+/phase1/t3/scratch/
