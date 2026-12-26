@@ -9,7 +9,6 @@ import numpy as np
 from .corpus import PREFIX, SUFFIX, pair, prompt, records, represent, save, sha
 from .dev import QUESTION
 from .native import Engine
-from .run import inputs, pool_docs
 
 EXPECTED = {
     # Qwen/Qwen3-Embedding-8B@1d8ad4ca9b3dd8059ad90a75d4983776a23d44af
@@ -19,8 +18,16 @@ EXPECTED = {
 }
 
 
+def reference_query(full, cap):
+    # The official post-processor has already appended one EOS.
+    if full[-1] != 151643:
+        raise ValueError("missing reference EOS")
+    return full if len(full) <= cap else full[:cap - 1] + full[-1:]
+
+
 def compare(root, mode):
     import tokenizers
+    from .run import inputs, pool_docs
     plan, strings = inputs(root)
     rank = mode != "embedding"
     model = "rank" if rank else mode
@@ -53,7 +60,7 @@ def compare(root, mode):
                 actual, cut = engine.rank_tokens(q, doc)
             else:
                 full = ref.encode(prompt(q), add_special_tokens=True).ids
-                expected = full[:cap - 1] + [full[-1]]
+                expected = reference_query(full, cap)
                 removed = max(0, len(full) - cap)
                 actual, cut = engine.embed_tokens(prompt(q))
             if actual != expected or cut != removed:

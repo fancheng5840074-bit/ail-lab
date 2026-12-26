@@ -78,6 +78,14 @@ class TestTokenization(unittest.TestCase):
         self.assertEqual(row, [41, 0, 1, 2, 42, 43])
         self.assertEqual(n, len(corpus.pair("abc", "def")) - 3)
 
+    def test_reference_eos(self):
+        from .token_check import reference_query
+        for size in (2, 5, 8):
+            full = list(range(size)) + [151643]
+            self.assertEqual(reference_query(full, 6), full[:-1][:5] + [151643])
+        with self.assertRaises(ValueError):
+            reference_query([0, 1, 2], 3)
+
     def test_common_prefix_and_slots(self):
         self.assertEqual(shared_length([[0, 9], [0, 7], [0, 9]]), 1)
         self.assertEqual(shared_length([[0, 9], [0, 9]]), 1)
