@@ -46,7 +46,12 @@ def route(ref, names):
 
 
 def verify(folder, plan_path=None):
-    plan = json.loads((plan_path or HERE/"plan.json").read_bytes())
+    plan_blob = (plan_path or HERE / "plan.json").read_bytes()
+    plan = json.loads(plan_blob)
+    run = json.loads((folder / "validation.json").read_bytes())
+    check(sha(plan_blob) == run["plan_sha256"]
+          and all(x["manifest"] == sha(plan_blob) for x in run["check_environments"]),
+          "wrong plan digest")
     frozen = HERE.parent/"frozen"
     arms = ["P0","P1","P2_formal","P2_informal","P2_rrf60","P3","P3_rerank","P6"]
     goals = {r["id"]:r["formal_statement"] for r in read(frozen/"tasks.jsonl")}
@@ -58,6 +63,8 @@ def verify(folder, plan_path=None):
     masked = {("mathlibmpr_027", m+"_mask") for m in ["P3","P3_rerank"]}
     deleted = {k for k in contexts if k[0] in goals and k[1]=="P3_drop"}
     check(set(contexts) == primary | masked | deleted, "wrong arms")
+    check(all((i, "P3_drop") in deleted for i in plan["context"]["drop_probes"]
+              if contexts[i, "P3"]["theorem_args"]), "missing removal probe")
     keys = ("id", "method", "attempt")
     logs = keyed(read(folder/"checks.jsonl"), *keys)
     attempts = keyed(read(folder/"attempts.jsonl"), *keys)
@@ -67,7 +74,7 @@ def verify(folder, plan_path=None):
            for a in range(1,len(engines)+1)}, "unpaired logs")
     scores = keyed(table(folder/"per_task.csv"), "id", "method")
     check(scores.keys()==contexts.keys(), "score IDs")
-    libs = {x["name"]:x for x in read(folder/"signatures.jsonl.gz")}
+    libs = {n: x for (n,), x in keyed(read(folder/"signatures.jsonl.gz"), "name").items()}
     ok = set()
     verified = 0
     for (i, m, a), row in logs.items():
@@ -80,6 +87,10 @@ def verify(folder, plan_path=None):
         check(row["target"]==ref["target_name"] and row["formal_sha256"]==sha(src)
               and ref["formal_sha256"]==sha(src), (i,m,"goal"))
         check(scores[i,m][job["engine"]]==row["status"], (i,m,"status"))
+        check(row["status"] not in ("pending", "template_ok")
+              and row["inspector_calls"] in (0, 1) and row["compiler_calls"] in (0, 1)
+              and row["inspector_calls"] <= row["compiler_calls"]
+              and (row["compiler_calls"] or row["stage"] == "template"), (i,m,a,"calls"))
         check(row["proof_sha256"]==job["proof_sha256"]==(sha(proof.encode()) if proof else None),
               (i,m,a,"term"))
         if row["compiler_calls"]:
@@ -103,20 +114,25 @@ def verify(folder, plan_path=None):
         check(int(r["solved"]) == ((i,m) in ok), (i,m,"any verified"))
         shown = ctx["shown"]
         check(len(shown)==len(set(shown))<=plan["context"]["max_items"] and
-              [n for n in shown if libs[n]["kind"]=="theorem"]==ctx["theorem_args"] and
-              [libs[n]["cost"] for n in shown]==ctx["slot_costs"] and
+              [n for n in shown if libs[n]["kind"]=="theorem"]==ctx["theorem_args"]==shown and
+              [libs[n]["cost"] for n in shown]==ctx["slot_costs"]==list(map(len,shown)) and
               sum(ctx["slot_costs"])<=plan["context"]["cap"], (i,m,"packing"))
+        check(len(ctx["pool"]) == len(ctx["reasons"]) == len(set(ctx["pool"])) and
+              shown == [n for n, why in zip(ctx["pool"], ctx["reasons"]) if why == "ok"]
+              and (m != "P0" or not ctx["pool"]), (i, m, "shown order"))
         for key,col in (("pool","pool"),("shown","shown"),("theorem_args","tactic")):
             recall, cover = route(labels[i], ctx[key])
             check(abs(float(r[col+"_recall"])-recall)<1e-10 and int(r[col+"_covered"])==cover,
                   (i,m,col))
         if m == "P1":
             orig = contexts[i,"P3"]
-            check(ctx["kinds"]==orig["kinds"] and not set(shown).intersection(orig["shown"]),
+            check(ctx["kinds"]==orig["kinds"] and ctx["slot_costs"]==orig["slot_costs"]
+                  and not set(shown).intersection(orig["shown"]),
                   (i,"matched control"))
         if m == "P3_drop":
             orig = contexts[i,"P3"]
-            check(ctx["kinds"]==orig["kinds"] and set(orig["shown"])-set(shown)==set(ctx["removed"]),
+            check(ctx["kinds"]==orig["kinds"] and ctx["slot_costs"]==orig["slot_costs"]
+                  and len(ctx["removed"]) == 1 and set(orig["shown"])-set(shown)==set(ctx["removed"]),
                   (i,"removal"))
     stats = keyed(table(folder/"summary.csv"), "method")
     check(set(stats)=={(m,) for m in arms},"summary arms")
@@ -129,6 +145,13 @@ def verify(folder, plan_path=None):
         for level in ("pool", "shown", "tactic"):
             observed = sum(int(scores[i,m][level+"_covered"]) for i in goals)
             check(int(r[level+"_covered"])==observed, (m,level))
+            recall = sum(float(scores[i,m][level+"_recall"]) for i in goals) / len(goals)
+            check(abs(float(r[level+"_recall"])-recall) < 1e-8, (m,level,"recall"))
+        for engine in engines:
+            expected = sum(scores[i,m][engine]=="verified" for i in goals)
+            check(int(r[engine+"_solved"])==expected, (m,engine,"count"))
+        for col, key in (("compiles","compiler_calls"), ("inspections","inspector_calls")):
+            check(int(r[col]) == sum(v[key] for (_, arm, _), v in logs.items() if arm == m), (m,col))
         for c,v in [(1,1),(1,0),(0,1),(0,0)]:
             count = sum((int(scores[i,m]["shown_covered"]),int(i in wins))==(c,v) for i in goals)
             check(count==int(r[f"shown{c}_verified{v}"]), (m,c,v))
