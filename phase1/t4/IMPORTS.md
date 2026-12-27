@@ -33,6 +33,8 @@
 
 [提交内容](results/dev/jobs.jsonl) · [检查与追踪](results/dev/checks.jsonl) · [版本记录](results/dev/environment.json)
 
+进一步的[集合网格与正弦倍角对照](PROBES.md)分别从 T3 排名和手工给定的知识出发，检查删除实际引用的引理后，相同策略是否还能通过。
+
 ## 复核
 
 从项目根目录执行。第一条只需 Python 标准库，检查所有名称查找向量的摘要，并复算汇总表和逐题表。第二条还需要已有的完整 JSONL，可从原始语料重建名称到行号的映射。

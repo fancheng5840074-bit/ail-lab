@@ -7,6 +7,7 @@ import unittest
 from .. import validator as t2
 from . import audit, contexts as cx, diagnostics as dx, inventory as iv, judge, proofs
 from .dev import dev_pairs
+from . import packet, report, replay, transfer
 
 RESULTS = iv.HERE / "results"
 
@@ -102,6 +103,32 @@ class Packing(unittest.TestCase):
 
 
 class ProofChecking(unittest.TestCase):
+    def test_intervention_probes(self):
+        for name, expected, used in [
+                ("probe", ["empty","supplied","replaced"], "Real.sin_two_mul"),
+                ("transfer", ["empty","dense_top3","rerank_top3","replace_rank2"],
+                 "iSup_iInf_le_iInf_iSup")]:
+            folder = RESULTS / name
+            logs = t2.read_rows(folder / "checks.jsonl")
+            self.assertEqual([x["method"] for x in logs], expected)
+            self.assertEqual([x["status"] for x in logs],
+                             ["verified" if i == 1 else "proof_compile_error" for i in range(len(logs))])
+            [(key, source, _, check)] = replay.files(folder, name)
+            self.assertEqual(key, judge.proof_key(logs[1]))
+            self.assertIn(used, check["direct_dependencies"])
+            self.assertNotIn(used, check["trace"]["type_closure_hits"])
+            self.assertEqual(next(folder.glob("*.lean")).read_bytes(), source.encode())
+
+    def test_development_ranking_is_genuine(self):
+        folder = RESULTS / "transfer"
+        ctx = transfer.inputs()
+        self.assertEqual(packet.read(folder/"contexts.jsonl.gz"), ctx)
+        for r, j in zip(packet.read(folder/"proofs.jsonl.gz"), packet.tactic_jobs(ctx), strict=True):
+            self.assertEqual(r, {k:v for k,v in j.items() if k != "pool"})
+        dense, _, deleted = [r["theorem_args"] for r in ctx[1:]]
+        self.assertEqual(list(map(len, dense)), list(map(len, deleted)))
+        self.assertEqual(set(dense)-set(deleted), {"iSup_iInf_le_iInf_iSup"})
+
     def test_guard(self):
         for bad in ("by sorry", "by admit", "by exact sorryAx _ true", "by run_tac foo",
                     "by native_decide", "by exact?", "by leansearch", "by run_cmd foo",
@@ -142,6 +169,54 @@ class ProofChecking(unittest.TestCase):
 
 
 class Statistics(unittest.TestCase):
+    def test_alternate_route_and_primary_endpoint(self):
+        # Synthetic outcomes test denominators only and never leave memory.
+        zeros = dict.fromkeys(("pool_recall", "pool_covered", "shown_recall", "shown_covered",
+                               "tactic_recall", "tactic_covered", "shown_n", "tactic_n",
+                               "context_cost", "input_tokens", "output_tokens", "compiles",
+                               "inspections", "allocated_generation_s", "check_s"), 0)
+        rows = [dict(id=str(i), method=m, solved=int(i == 3 and m == "P3"), **zeros,
+                     automation="verified" if i == 3 and m == "P3" else "proof_compile_error")
+                for i in range(50) for m in cx.METHODS]
+        rows.append({"method": "P3_mask", "id": "2", "solved": 1})
+        stats, contrasts = report.aggregate(rows, ["automation"])
+        self.assertEqual(contrasts[0]["net_pp"], 2)
+        self.assertEqual(contrasts[0]["gained_ids"], "3")
+        self.assertEqual(sum(r["primary"] for r in contrasts), 1)
+        self.assertEqual(next(r for r in stats if r["method"] == "P3")["shown0_verified1"], 1)
+        with self.assertRaisesRegex(ValueError, "incomplete"):
+            report.aggregate(rows[1:], ["automation"])
+
+    def test_binding_and_ablation(self):
+        jobs = t2.read_rows(RESULTS / "dev/jobs.jsonl")
+        rows = t2.read_rows(RESULTS / "dev/checks.jsonl")
+        yes, job = rows[1], jobs[1]
+        report.verify_check(yes, job, job["proof"], *dev_pairs()[job["id"]])
+        for change in (dict(replayed=False), dict(axioms=["sorryAx"]), dict(imported_target=True),
+                       dict(candidate_sha256="forged"), dict(compiler_calls=0)):
+            with self.assertRaises(ValueError):
+                report.verify_check({**yes, **change}, job, job["proof"], *dev_pairs()[job["id"]])
+        ctx = {"theorem_args": ["Nat.add_comm", "Nat.pow_add"]}
+        self.assertEqual(packet.candidates_to_remove(ctx, [yes]), (["Nat.pow_add"], "direct"))
+        self.assertEqual(packet.candidates_to_remove(ctx, [rows[0]]), (["Nat.add_comm"], "transitive"))
+        self.assertEqual(packet.candidates_to_remove(ctx, [rows[2]]), ([], "none"))
+        self.assertEqual(packet.candidates_to_remove(ctx, [rows[2]], fallback=True),
+                         (["Nat.add_comm"], "first_theorem"))
+
+    def test_ledger_does_not_silently_deduplicate(self):
+        fake = {"id": "dev", "method": "P0", "pool": [], "theorem_args": []}
+        with self.assertRaises(ValueError):
+            packet.index([fake, fake])
+        with self.assertRaises(ValueError):
+            packet.make_job(fake, 2, None)
+        self.assertIsNone(packet.make_job(fake, 2, None, "no_proof")["proof_sha256"])
+        jobs = packet.tactic_jobs([fake])
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)
+            packet.save_ledger(p, jobs, "automation", cx.SEED, "test")
+            result = packet.read(p/"proofs.jsonl.gz")
+        self.assertEqual(result[0]["proof"], proofs.automatic([]))
+
     def test_paired_and_missing(self):
         a, b = dict(enumerate([1, 0, 1, 1, 0])), dict(enumerate([1, 0, 0, 0, 1]))
         s = dx.paired(a, b, 500)

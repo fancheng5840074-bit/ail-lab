@@ -65,7 +65,7 @@ def seed_for(task, method):
 
 class Catalog:
     """Lengths are computed once. Each row has a complete signature, never a proof."""
-    def __init__(self, measure, source=records):
+    def __init__(self, measure, source=records, *, names_only=False):
         self.doc, self.bins = {}, defaultdict(lambda: defaultdict(list))
         digest = hashlib.sha256()
         for i, r in enumerate(source()):
@@ -73,13 +73,15 @@ class Catalog:
             digest.update((name + "\n").encode())
             if name in self.doc:
                 raise ValueError("duplicate name")
-            text = line(r)
-            ordinary = bool(IDENT.fullmatch(name)) and "<|" not in text and "/-" not in text
+            text = name if names_only else line(r)
+            ordinary = (bool(IDENT.fullmatch(name)) and "<|" not in text and "/-" not in text
+                        and (not names_only or r["kind"] == "theorem"))
             cost = measure(text) if ordinary else None
             self.doc[name] = dict(index=i, kind=r["kind"], cost=cost, text=text)
             if cost is not None:
                 self.bins[r["kind"]][cost].append(name)
         self.names_hash = digest.hexdigest()
+        self.names_only = names_only
 
     def cost(self, name):
         return self.doc[name]["cost"]
@@ -91,6 +93,8 @@ class Catalog:
         d = self.doc.get(name)
         if d is None:
             return "absent"
+        if self.names_only and d["kind"] != "theorem":
+            return "not_theorem"
         if d["cost"] is None:
             return "syntax"
         val = mask[d["index"]]
