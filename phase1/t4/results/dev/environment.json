@@ -1,0 +1,31 @@
+{
+  "cap_s": 600,
+  "inputs": "fb0608030e37f4f6f5ed6dbebf54cfb20b6b6a4bfd9eb0ca182304d9d4c94709",
+  "inspector": "16ef5916e60a2c11736bc05904a951e5073c01a2ef443762cb4fcb74322b9d83",
+  "library": "1c3b5575d48d7f54b4f7c5245ea39e9f0a11df078417f9be0f05cf6db8ab88f5",
+  "manifest": "dev-t4",
+  "parallel": 1,
+  "runtime": {
+    "architecture": "AMD64",
+    "dependencies": {
+      "Cli": "28e0856d4424863a85b18f38868c5420c55f9bae",
+      "LeanSearchClient": "5ce7f0a355f522a952a3d678d696bd563bb4fd28",
+      "Qq": "23324752757bf28124a518ec284044c8db79fee5",
+      "aesop": "f08e838d4f9aea519f3cde06260cfb686fd4bab0",
+      "batteries": "cabbb5a025bfbbc50af9184ed2dfdde6ea4f53a7",
+      "importGraph": "875ad9d88ed684e39c16bdea260e6ecfa15afd60",
+      "plausible": "7311586e1a56af887b1081d05e80c11b6c41d212",
+      "proofwidgets": "6d65c6e0a25b8a52c13c3adeb63ecde3bfbb6294"
+    },
+    "lake_manifest_sha256": "42dfe5d07d5932e6b73c70b56160d66c961dbcaf51fc6fef14c3cfc6bd994fab",
+    "lean": "Lean (version 4.28.0-rc1, x86_64-w64-windows-gnu, commit 3b0f2862196c6a8af9eb0025ee650252694013dd, Release)",
+    "lean_commit": "3b0f2862196c6a8af9eb0025ee650252694013dd",
+    "lean_threads": 2,
+    "mathlib_commit": "5352afccd6866369be9de43f5b7ec47203555f44",
+    "mathlib_olean_present": true,
+    "platform": "Windows",
+    "python": "3.11.5",
+    "timeout_s": 600
+  },
+  "validator": "e43242d9bf36b0b360803c388bf3554fac149c9a84178ab4f9b887c102270492"
+}

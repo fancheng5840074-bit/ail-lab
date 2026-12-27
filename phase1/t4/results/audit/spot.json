@@ -1,0 +1,14 @@
+[
+  {
+    "code": 1,
+    "id": "mathlibmpr_020",
+    "log": "Nat.add_comm (n m : ℕ) : n + m = m + n\nImportProbe.lean:4:7: error(lean.unknownIdentifier): Unknown identifier `_root_.isEquivalent_choose`\nImportProbe.lean:5:7: error(lean.unknownIdentifier): Unknown constant `Real.tendsto_one_add_pow_exp_of_tendsto`",
+    "source": "import Mathlib.Probability.Distributions.Poisson\nimport Mathlib.Analysis.SpecialFunctions.Exp\n#check _root_.Nat.add_comm\n#check _root_.isEquivalent_choose\n#check _root_.Real.tendsto_one_add_pow_exp_of_tendsto\n"
+  },
+  {
+    "code": 1,
+    "id": "mathlibmpr_039",
+    "log": "Nat.add_comm (n m : ℕ) : n + m = m + n\nImportProbe.lean:1:7: warning: \n'Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev' has been deprecated: please replace this import by\n\nimport Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic\n\n\nNote: This linter can be disabled with `set_option linter.deprecated.module false`\nImportProbe.lean:3:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.Chebyshev.abs_eval_T_real_le_one`",
+    "source": "import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev\n#check _root_.Nat.add_comm\n#check _root_.Polynomial.Chebyshev.abs_eval_T_real_le_one\n"
+  }
+]

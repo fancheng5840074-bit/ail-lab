@@ -1,0 +1,455 @@
+{
+  "corpus_names_sha256": "21da306f27c8f3b3aea4b0dc5ef7ab47d8ba3153ca1b78a33eb6d2ff95743efe",
+  "elapsed_s": 233.75,
+  "groups": [
+    {
+      "ids": [
+        "mathlibmpr_003"
+      ],
+      "imports": [
+        "Init",
+        "Mathlib.GroupTheory.DoubleCoset"
+      ],
+      "present": 33364,
+      "seconds": 32.797,
+      "sha256": "b4726e6a97bc24ea82437ed68a59632475c5ee5a60a23d6803e2228333f82825",
+      "theorem": 24749
+    },
+    {
+      "ids": [
+        "mathlibmpr_006",
+        "mathlibmpr_010",
+        "mathlibmpr_011",
+        "mathlibmpr_014",
+        "mathlibmpr_017",
+        "mathlibmpr_018",
+        "mathlibmpr_022",
+        "mathlibmpr_031",
+        "mathlibmpr_033",
+        "mathlibmpr_038",
+        "mathlibmpr_044",
+        "mathlibmpr_046",
+        "mathlibmpr_048",
+        "mathlibmpr_050",
+        "mathlibmpr_051",
+        "mathlibmpr_055",
+        "mathlibmpr_060",
+        "mathlibmpr_062",
+        "mathlibmpr_065",
+        "mathlibmpr_072",
+        "mathlibmpr_029"
+      ],
+      "imports": [
+        "Init",
+        "Mathlib"
+      ],
+      "present": 309696,
+      "seconds": 159.25,
+      "sha256": "8d5e60e44f11e92fb2fa3897a35eee74606668fb54168c4bbb31b4bb05172f5f",
+      "theorem": 231227
+    },
+    {
+      "ids": [
+        "mathlibmpr_009"
+      ],
+      "imports": [
+        "Init",
+        "Mathlib.RingTheory.IsTensorProduct",
+        "Mathlib.RingTheory.Flat.Basic",
+        "Mathlib.LinearAlgebra.TensorProduct.Tower"
+      ],
+      "present": 71320,
+      "seconds": 39.625,
+      "sha256": "533f2c3768d04b51f36aa395adff268fa329aea475df8ea3b93872ea14cb7b0a",
+      "theorem": 54103
+    },
+    {
+      "ids": [
+        "mathlibmpr_012"
+      ],
+      "imports": [
+        "Init",
+        "Mathlib.Analysis.Complex.Schwarz"
+      ],
+      "present": 136798,
+      "seconds": 34.25,
+      "sha256": "6150f56cd341f5bb7cfd67fb828a320fe9f25b0d939b35f054d1708c075e3575",
+      "theorem": 109267
+    },
+    {
+      "ids": [
+        "mathlibmpr_015"
+      ],
+      "imports": [
+        "Init",
+        "Mathlib.Geometry.Euclidean.Angle.Oriented.Affine"
+      ],
+      "present": 121847,
+      "seconds": 26.094,
+      "sha256": "33c60b97847ea7629f3cb3e90a5015ef2fcfc518fd8ca02678c280742c1cdd93",
+      "theorem": 96306
+    },
+    {
+      "ids": [
+        "mathlibmpr_019"
+      ],
+      "imports": [
+        "Init",
+        "Mathlib.Probability.Process.Stopping"
+      ],
+      "present": 130033,
+      "seconds": 17.516,
+      "sha256": "87832001fe9a42d3fda9c70e16d7e53a7111cb90513dcc2dcbbb210e7cbe84ce",
+      "theorem": 103251
+    },
+    {
+      "ids": [
+        "mathlibmpr_020"
+      ],
+      "imports": [
+        "Init",
+        "Mathlib.Probability.Distributions.Poisson",
+        "Mathlib.Analysis.SpecialFunctions.Exp"
+      ],
+      "present": 107307,
+      "seconds": 15.938,
+      "sha256": "177b4ecae5382332ab7d2085622283363065170fb3d0f784313465b79ea36e10",
+      "theorem": 84288
+    },
+    {
+      "ids": [
+        "mathlibmpr_027"
+      ],
+      "imports": [
+        "Init",
+        "Mathlib.RingTheory.Polynomial.GaussNorm",
+        "Mathlib.Algebra.Order.AbsoluteValue.Basic",
+        "Mathlib.Algebra.Order.Ring.IsNonarchimedean"
+      ],
+      "present": 62701,
+      "seconds": 13.812,
+      "sha256": "2c0ff1d1ebbe331ae03ded3682cd51a166c547bfa2093cef8deca78b5a6aa6be",
+      "theorem": 47222
+    },
+    {
+      "ids": [
+        "mathlibmpr_028"
+      ],
+      "imports": [
+        "Init",
+        "Mathlib.RepresentationTheory.Irreducible",
+        "Mathlib.RepresentationTheory.Intertwining"
+      ],
+      "present": 74385,
+      "seconds": 14.172,
+      "sha256": "56a47161af0a2777f492a98dc691e3befa4616aa87ba19c8cc5ceb4b8e7ba0d9",
+      "theorem": 56565
+    },
+    {
+      "ids": [
+        "mathlibmpr_030"
+      ],
+      "imports": [
+        "Init",
+        "Mathlib.Order.ScottContinuity"
+      ],
+      "present": 8165,
+      "seconds": 11.782,
+      "sha256": "abc542468a096eedcfd59aa35a00f2dcafbcda8bfba06a850a60f1b21d03e961",
+      "theorem": 5492
+    },
+    {
+      "ids": [
+        "mathlibmpr_034"
+      ],
+      "imports": [
+        "Init",
+        "Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian",
+        "Mathlib.RingTheory.Finiteness.Ideal",
+        "Mathlib.RingTheory.Noetherian.Basic"
+      ],
+      "present": 65572,
+      "seconds": 14.125,
+      "sha256": "d3e281b60d06bdeafa6f6f5266e9dc82874fc21337e5be9fbd45200db7ce3028",
+      "theorem": 49414
+    },
+    {
+      "ids": [
+        "mathlibmpr_035"
+      ],
+      "imports": [
+        "Init",
+        "Mathlib.Topology.Sets.VietorisTopology"
+      ],
+      "present": 35983,
+      "seconds": 14.218,
+      "sha256": "a215d1e64a716af41daf9914991d0b7d89efff0a1f676007f3578d85d0271363",
+      "theorem": 27175
+    },
+    {
+      "ids": [
+        "mathlibmpr_037"
+      ],
+      "imports": [
+        "Init",
+        "Mathlib.LinearAlgebra.ExteriorPower.Basic"
+      ],
+      "present": 81352,
+      "seconds": 16.812,
+      "sha256": "e078354b8f0a9a6396a7a30eb0d12191537751f1780136551d16f027cc5e913a",
+      "theorem": 62317
+    },
+    {
+      "ids": [
+        "mathlibmpr_039"
+      ],
+      "imports": [
+        "Init",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev"
+      ],
+      "present": 86298,
+      "seconds": 16.922,
+      "sha256": "10530aaf56ff6d4ef33015f295e3447727037c272995b3d37a4e0f54781e80f7",
+      "theorem": 67060
+    },
+    {
+      "ids": [
+        "mathlibmpr_043"
+      ],
+      "imports": [
+        "Init",
+        "Mathlib.Analysis.Fourier.AddCircleMulti"
+      ],
+      "present": 137771,
+      "seconds": 19.172,
+      "sha256": "cfb657bef7f2a112ffa0186d4455f97e7a9f46d8ef79ebdcaba3ebf58bc9c690",
+      "theorem": 109932
+    },
+    {
+      "ids": [
+        "mathlibmpr_049"
+      ],
+      "imports": [
+        "Init",
+        "Mathlib.RingTheory.HopfAlgebra.Basic"
+      ],
+      "present": 56593,
+      "seconds": 14.156,
+      "sha256": "0dcefa935fb85a217a177dcaa2dea6faff9289e38f2e5e723f3eb48bf27aa8af",
+      "theorem": 42184
+    },
+    {
+      "ids": [
+        "mathlibmpr_052"
+      ],
+      "imports": [
+        "Init",
+        "Mathlib.Topology.Compactness.Compact",
+        "Mathlib.Data.Set.Finite.Basic"
+      ],
+      "present": 31755,
+      "seconds": 12.578,
+      "sha256": "8fdce929671060cf975caa82d23bd9ab8a41a6639bc6448b1804955d7ff57bdd",
+      "theorem": 23872
+    },
+    {
+      "ids": [
+        "mathlibmpr_056"
+      ],
+      "imports": [
+        "Init",
+        "Mathlib.LinearAlgebra.AffineSpace.Simplex.Basic"
+      ],
+      "present": 54394,
+      "seconds": 13.875,
+      "sha256": "d42fa9be0a182d285417de20d7fbed83e58b00ca82f53597c9832eac29f7cec8",
+      "theorem": 40575
+    },
+    {
+      "ids": [
+        "mathlibmpr_058"
+      ],
+      "imports": [
+        "Init",
+        "Mathlib.AlgebraicGeometry.Sites.BigZariski",
+        "Mathlib.CategoryTheory.Sites.Preserves"
+      ],
+      "present": 122080,
+      "seconds": 16.61,
+      "sha256": "bdb3a16b3900b8164d84a9a085490c37ff425e4be91a7fb6aa396ff977c3743d",
+      "theorem": 91073
+    },
+    {
+      "ids": [
+        "mathlibmpr_063"
+      ],
+      "imports": [
+        "Init",
+        "Mathlib.Analysis.Complex.ValueDistribution.LogCounting.Basic"
+      ],
+      "present": 139461,
+      "seconds": 17.61,
+      "sha256": "06dbdc9f0bc3f5befc57ece9275e5740133119f27b9b0fc580d99b5af7d90c3f",
+      "theorem": 111532
+    },
+    {
+      "ids": [
+        "mathlibmpr_064"
+      ],
+      "imports": [
+        "Init",
+        "Mathlib.NumberTheory.ArithmeticFunction"
+      ],
+      "present": 96008,
+      "seconds": 15.579,
+      "sha256": "d69fcdb29475c9d2e9772d0adac2b9db55a227db44bfb30aa55d892a52bcbd05",
+      "theorem": 74839
+    },
+    {
+      "ids": [
+        "mathlibmpr_066"
+      ],
+      "imports": [
+        "Init",
+        "Mathlib.NumberTheory.Height.Basic"
+      ],
+      "present": 95494,
+      "seconds": 15.312,
+      "sha256": "67f49b6bdc290962f7b1bb8be27e9022778e3d1a934dc9d94f15af31840dba4e",
+      "theorem": 74379
+    },
+    {
+      "ids": [
+        "mathlibmpr_068"
+      ],
+      "imports": [
+        "Init",
+        "Mathlib.Analysis.LocallyConvex.Separation",
+        "Mathlib.Analysis.Convex.Topology"
+      ],
+      "present": 107897,
+      "seconds": 15.968,
+      "sha256": "3a05bb4dbf677b5dc7662ae7ad0192997da58d5d4b2dc583c2d4cb142a0c51b4",
+      "theorem": 84650
+    },
+    {
+      "ids": [
+        "mathlibmpr_073"
+      ],
+      "imports": [
+        "Init",
+        "Mathlib.Analysis.Normed.Module.FiniteDimension"
+      ],
+      "present": 112378,
+      "seconds": 16.343,
+      "sha256": "af8ccf7a26ed95fd5a3545401ca83512caf3f5182808345ad4589bbda4a0eef3",
+      "theorem": 88447
+    },
+    {
+      "ids": [
+        "mathlibmpr_075"
+      ],
+      "imports": [
+        "Init",
+        "Mathlib.CategoryTheory.Sites.CoverLifting",
+        "Mathlib.CategoryTheory.Sites.CoverPreserving"
+      ],
+      "present": 39610,
+      "seconds": 13.313,
+      "sha256": "0e0751cea6a3b61532355504fd8c950ad0f43224cc8e44f834c424f25ecbb517",
+      "theorem": 26963
+    },
+    {
+      "ids": [
+        "mathlibmpr_076"
+      ],
+      "imports": [
+        "Init",
+        "Mathlib.Analysis.InnerProductSpace.Spectrum",
+        "Mathlib.Analysis.Normed.Operator.Compact"
+      ],
+      "present": 123969,
+      "seconds": 16.594,
+      "sha256": "05ea68f0ff18893592102691deffa94c0ead183a6f2b86f6c413c384d2b64463",
+      "theorem": 98339
+    },
+    {
+      "ids": [
+        "mathlibmpr_078"
+      ],
+      "imports": [
+        "Init",
+        "Mathlib.Analysis.Complex.JensenFormula"
+      ],
+      "present": 139412,
+      "seconds": 16.828,
+      "sha256": "9b7f09ca2fcaf588ba349cbf435925a480ef6e7a4bf283dabd2f1f95557de0c9",
+      "theorem": 111486
+    },
+    {
+      "ids": [
+        "mathlibmpr_079"
+      ],
+      "imports": [
+        "Init",
+        "Mathlib.Topology.Order.LiminfLimsup"
+      ],
+      "present": 42572,
+      "seconds": 12.969,
+      "sha256": "211a7a314252bba61c2cc9250bb17a33d9027e5c9af7ef6f4452011022ed3d01",
+      "theorem": 32112
+    },
+    {
+      "ids": [
+        "mathlibmpr_080"
+      ],
+      "imports": [
+        "Init",
+        "Mathlib.Analysis.Matrix.Order"
+      ],
+      "present": 128687,
+      "seconds": 15.797,
+      "sha256": "245cce9836ec114bee51cfbe07940dad4ed5cc7bd61a37760792e43f8776cf84",
+      "theorem": 102082
+    },
+    {
+      "ids": [
+        "mathlibmpr_082"
+      ],
+      "imports": [
+        "Init",
+        "Mathlib.Probability.Martingale.Centering"
+      ],
+      "present": 130179,
+      "seconds": 14.875,
+      "sha256": "78f91c5ce86a681385b105ca4324ac38f7a998b8c8e55d831b206bfb76907586",
+      "theorem": 103385
+    }
+  ],
+  "jobs": 3,
+  "library_sha256": "1c3b5575d48d7f54b4f7c5245ea39e9f0a11df078417f9be0f05cf6db8ab88f5",
+  "n": 310579,
+  "runtime": {
+    "architecture": "AMD64",
+    "dependencies": {
+      "Cli": "28e0856d4424863a85b18f38868c5420c55f9bae",
+      "LeanSearchClient": "5ce7f0a355f522a952a3d678d696bd563bb4fd28",
+      "Qq": "23324752757bf28124a518ec284044c8db79fee5",
+      "aesop": "f08e838d4f9aea519f3cde06260cfb686fd4bab0",
+      "batteries": "cabbb5a025bfbbc50af9184ed2dfdde6ea4f53a7",
+      "importGraph": "875ad9d88ed684e39c16bdea260e6ecfa15afd60",
+      "plausible": "7311586e1a56af887b1081d05e80c11b6c41d212",
+      "proofwidgets": "6d65c6e0a25b8a52c13c3adeb63ecde3bfbb6294"
+    },
+    "lake_manifest_sha256": "42dfe5d07d5932e6b73c70b56160d66c961dbcaf51fc6fef14c3cfc6bd994fab",
+    "lean": "Lean (version 4.28.0-rc1, x86_64-w64-windows-gnu, commit 3b0f2862196c6a8af9eb0025ee650252694013dd, Release)",
+    "lean_commit": "3b0f2862196c6a8af9eb0025ee650252694013dd",
+    "lean_threads": 2,
+    "mathlib_commit": "5352afccd6866369be9de43f5b7ec47203555f44",
+    "mathlib_olean_present": true,
+    "platform": "Windows",
+    "python": "3.11.5",
+    "timeout_s": 600
+  },
+  "tasks_sha256": "f31421e154e8ce908a3c3222dd1254a9cf1d563053886bb6b2fafa1217d0bae3"
+}
