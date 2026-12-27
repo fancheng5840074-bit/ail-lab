@@ -6,7 +6,7 @@ import json
 
 from .. import freeze, validator as t2
 from . import contexts as cx, inventory as iv
-from .proofs import automatic
+from .proofs import POLICIES, guard
 
 
 def read(path):
@@ -124,22 +124,18 @@ def make_job(ctx, attempt, proof, reason=None):
                 pool=ctx["pool"], reason=reason)
 
 
-def tactic_jobs(packets):
-    return [make_job(ctx, 1, automatic(ctx["theorem_args"])) for ctx in packets]
+def tactic_jobs(packets, engine="automation"):
+    attempt = list(POLICIES).index(engine)+1
+    return [make_job(ctx, attempt, guard(POLICIES[engine](ctx["theorem_args"]))) for ctx in packets]
 
 
-def save_ledger(folder, rows, engine, seed, run_id, costs=None):
+def save_ledger(folder, rows, engines, seed, run_id):
     """Separately record submitted proofs, including all failed candidates."""
     steps = []
     proofs = []
     for r in rows:
         entry = {k: r[k] for k in ("id", "method", "attempt", "proof_sha256", "reason")}
-        entry.update(engine=engine, seed=seed, run_id=run_id)
-        if costs is not None:
-            meta = costs[r["id"], r["method"]]
-            if set(meta) & entry.keys():
-                raise ValueError("cost metadata shadows a primary field")
-            entry.update(meta)
+        entry.update(engine=engines[r["attempt"]-1], seed=seed, run_id=run_id)
         steps.append(entry)
         proofs.append(dict(id=r["id"], method=r["method"], attempt=r["attempt"], proof=r["proof"]))
     save(folder / "attempts.jsonl", steps)

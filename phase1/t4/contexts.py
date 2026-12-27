@@ -12,7 +12,7 @@ import json
 import random
 
 from .inventory import HERE, problems, sha
-from .proofs import IDENT
+from .proofs import IDENT, FORBIDDEN
 from ..t3.corpus import records
 
 ROOT = HERE.parents[1]
@@ -75,7 +75,7 @@ class Catalog:
                 raise ValueError("duplicate name")
             text = name if names_only else line(r)
             ordinary = (bool(IDENT.fullmatch(name)) and "<|" not in text and "/-" not in text
-                        and (not names_only or r["kind"] == "theorem"))
+                        and (not names_only or (r["kind"] == "theorem" and not FORBIDDEN.search(name))))
             cost = measure(text) if ordinary else None
             self.doc[name] = dict(index=i, kind=r["kind"], cost=cost, text=text)
             if cost is not None:

@@ -213,7 +213,7 @@ class Statistics(unittest.TestCase):
         jobs = packet.tactic_jobs([fake])
         with tempfile.TemporaryDirectory() as d:
             p = Path(d)
-            packet.save_ledger(p, jobs, "automation", cx.SEED, "test")
+            packet.save_ledger(p, jobs, ["automation"], cx.SEED, "test")
             result = packet.read(p/"proofs.jsonl.gz")
         self.assertEqual(result[0]["proof"], proofs.automatic([]))
 

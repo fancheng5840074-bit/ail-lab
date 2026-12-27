@@ -1,0 +1,107 @@
+{
+  "budget": {
+    "machine_seconds": 21600,
+    "model_calls": 0,
+    "model_download_bytes": 0,
+    "model_tokens": 0,
+    "operation": "single Windows CPU host, no GPU or new models. Whole-machine wall-clock cap shared by all groups and probes.",
+    "paid": 0
+  },
+  "check": {
+    "attempt_seconds": 1200,
+    "attempts_per_cell": 2,
+    "jobs": 4,
+    "lean_threads": 2,
+    "max_candidate_compiles_per_cell": 2,
+    "max_inspections_per_cell": 2,
+    "postcheck": "trace proof and goal closures on verified terms; independent cold T2 replay outside scoring",
+    "proof_policy": "Apply both scripts independently, even after success. No assisted edits, code repair, sampling, fresh imports or external calls. Built-in heartbeat settings.",
+    "subprocess_timeout_s": 600,
+    "success": "any T2 verified in budget; count each task once; every failure retained",
+    "templates": "one original per task in each part, no submission state shared"
+  },
+  "context": {
+    "cap": 768,
+    "drop": "P3 verified direct non-type hit first; else proof-only closure; else first displayed theorem on the three T3 change cases. Replace with a matched theorem, no reretrieval.",
+    "drop_probes": [
+      "mathlibmpr_011",
+      "mathlibmpr_015",
+      "mathlibmpr_019"
+    ],
+    "field": "canonical theorem names only, one tactic argument per name",
+    "mask": "027 T3 masked dense and reranked rankings. Original proof statement unchanged.",
+    "matching": "P1 independently per task and slot; deterministic seed by arm, nearest length, shorter tie, same slot order. Record deviations.",
+    "max_items": 16,
+    "packing": "rank order, unique, in corpus and imported as thmInfo; corpus kind theorem, simple identifiers compatible with T2 only; skip individual non-fitting names",
+    "unit": "Unicode code points in the name before adding _root_. and separators"
+  },
+  "engines": [
+    "automation",
+    "aesop"
+  ],
+  "groups": {
+    "P0": "no additional names",
+    "P1": "uniform among non-displayed imported theorems of matched length, without replacement",
+    "P2_formal": "formal",
+    "P2_informal": "informal",
+    "P2_rrf60": "rrf60",
+    "P3": "qwen8_dense",
+    "P3_rerank": "qwen8_rerank06",
+    "P6": "reference groups in original order, one member per group per round, diagnostic only"
+  },
+  "n": 50,
+  "pins": {
+    "../../baselines/results/ranks.jsonl": "81a756996da314c4388f56d06973125914f0140dcec0914e64c430123b47edeb",
+    "../../baselines/sources.json": "d811c16df01cfb0b633d0cd3ceb15f577d9e99fad7771aea2b485a2dce361996",
+    "../../baselines/upstream/premise_metrics.py": "e338975a5f5e98f17dc93915b3f68f8ab384d179f2b4ec2300f026c03704f827",
+    "../../phase1/t3/results/masked.jsonl.gz": "6ed96c686aba5d640cefc0c3a6c908d5e1c6fa17d6cf882a36236faf5a8ed87c",
+    "../../phase1/t3/results/ranks.jsonl.gz": "328fd638fc9b5f4aa7940d608cfc21dc6b07ffe8a81dadcc9e1cb5a9d43cfae6",
+    "../Inspect.lean": "16ef5916e60a2c11736bc05904a951e5073c01a2ef443762cb4fcb74322b9d83",
+    "../config.json": "f670c7e55e21d41026c0258773df6e4cb34935bb4c9bed556f08ac64008aae77",
+    "../environment.json": "6f75d8ad912ea57c99222a6831bb19e5fed62e28f1e77d99c60111f177e705ee",
+    "../freeze.py": "0e7d20e8a63578ddd11e26755005a984c45853490e268aed75236ce9a814909d",
+    "../frozen/evaluation/labels.jsonl": "2c9a7bfab2427a8934bc943a94cb7d23339701c40777b810d4de978e75758065",
+    "../frozen/evaluation/metadata.jsonl": "5589dac6abf28c46cc89b8181d9844f2d7672a31c9eb4e3215b86d5807693f0f",
+    "../frozen/tasks.jsonl": "f31421e154e8ce908a3c3222dd1254a9cf1d563053886bb6b2fafa1217d0bae3",
+    "../protocol.md": "44e0e12b80198fb8d0889f1ec271c042bdd2178cc37610957ebc9477fb7e2dfb",
+    "../t3/corpus.py": "6105deda6afef166cc5723d2b5f6e3575020c417a2995b50c125554e147cf6ad",
+    "../validator.py": "e43242d9bf36b0b360803c388bf3554fac149c9a84178ab4f9b887c102270492",
+    "Library.lean": "1c3b5575d48d7f54b4f7c5245ea39e9f0a11df078417f9be0f05cf6db8ab88f5",
+    "contexts.py": "32399036346d4b4e5774a8067f989ada1b02ac454f02308dbd7adabdc368282e",
+    "diagnostics.py": "d47d294039b47d8449ead77bdd4cda839777cb7146a827b5bfaee23cde25e93d",
+    "inventory.py": "334181e4b1897f196ca69c4aa6883a49ad0dfe2e97da39d9ea89824a39fd8c64",
+    "judge.py": "605d8e123810a0c72d7f47930340a854f55a3396261defd9823282ced2d5979f",
+    "packet.py": "9306cf451060e26ba7fa0e9170d4e68a585f249ca4e3ebe8d8605e0c413395b7",
+    "preflight.py": "5188b978fcb57b3c0a212fcc70bbcc7ea948662eb7089fe844f524f47890740f",
+    "proofs.py": "48c221ad8ccd9498e4d16d4dc17d56f0469e3f9f2dafd2ba02238fd8f4049faa",
+    "results/audit/inventory.bin.gz": "c7cf90b8a98b7b5353a4b9b058e0caadf0a3535b468fe8eb40370beee1a54f8a",
+    "results/audit/inventory.json": "9b3818c516d1658167e37cb1098bcb71b97baf8c88d549b6074fc53bf7c38fb7",
+    "results/preflight.json": "a6bda046cd8133b4470de27765be46f8980b87764af06b8a9194516d6170bac0",
+    "run.py": "df10df8e9f5fddeb89dda237658a42a0d1c0fd8ebaf610db56b3cbc0846f1508"
+  },
+  "primary": [
+    "P3",
+    "P0"
+  ],
+  "prover_revision": "ail-lean-tactics-v1",
+  "ranking": {
+    "base_commit": "67bc7dfbbfc505378aa1b27382889da38043dac1",
+    "limit": 50,
+    "live_retrieval_calls": 0,
+    "proof_state_search": false,
+    "source": "T3 archived 100, first 50 only, no refill beyond rank 50",
+    "style": "MPR joint"
+  },
+  "run_id": "t4-lean-local-v1",
+  "seed": 20261219,
+  "statistics": {
+    "cluster": "task (50 distinct source PRs)",
+    "confidence": 0.95,
+    "effect": "100*(P3-only minus P0-only)/50 percentage points",
+    "external_generalization": false,
+    "interval": "paired percentile, seed 20261219",
+    "paired_bootstraps": 5000,
+    "test": "two-sided exact conditional sign test on discordant pairs, alpha 0.05, primary only",
+    "zero_discordance": "flag degenerate bootstrap, one-sided 95% upper bound under independent Bernoulli discordance"
+  }
+}

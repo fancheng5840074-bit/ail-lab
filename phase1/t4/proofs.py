@@ -74,3 +74,20 @@ def guard(proof):
     if m or any(c in proof for c in "«»"):
         raise ValueError("restricted syntax " + (m[0] if m else "quoted name"))
     return proof
+
+
+def best_first(lemmas):
+    """Separate fixed attempt with local application rules and no persistent state."""
+    if len(lemmas) != len(set(lemmas)) or not all(IDENT.fullmatch(x) for x in lemmas):
+        raise ValueError("expected distinct ordinary constant names")
+    args = ["_root_." + n for n in lemmas]
+    rules = ", ".join("50% apply " + n for n in args)
+    hints = " [" + ", ".join(args) + "]" if args else ""
+    add = " (add " + rules + ")" if rules else ""
+    aesop = ("aesop" + add + " (config := { terminal := true, maxRuleApplications := 120, "
+             "maxRuleApplicationDepth := 16 })")
+    steps = [aesop, "ext <;> simp_all" + hints + " <;> done", "grind" + hints]
+    return "by\n  classical\n  first\n" + "\n".join("  | ("+s+")" for s in steps)
+
+
+POLICIES = {"automation": automatic, "aesop": best_first}

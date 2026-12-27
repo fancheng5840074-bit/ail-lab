@@ -60,7 +60,7 @@ def verified_names(r, names):
 def attribution(r, ctx, job):
     """Dependencies of a proof term may also be present in the goal type."""
     method = job["engine"]
-    shown = ctx["theorem_args"] if method == "automation" else ctx["shown"]
+    shown = ctx["theorem_args"]
     direct, secondary, goal = verified_names(r, ctx["pool"])
     return {**{k: r[k] for k in KEY}, "engine": method, "verified": int(r["status"] == "verified"),
             "displayed": len(shown), "direct": " ".join(n for n in direct if n in shown),
@@ -103,7 +103,7 @@ def table(folder, plan):
             if (attempt["engine"] != engine or attempt["run_id"] != plan["run_id"]
                     or attempt["seed"] != plan["seed"]):
                 raise ValueError("run identity changed")
-            if engine == "automation" and proof != proofs.automatic(context["theorem_args"]):
+            if proof != proofs.POLICIES[engine](context["theorem_args"]):
                 raise ValueError("tactic script differs from policy")
             verify_check(check, attempt, proof, *tasks[i])
             data[engine] = check["status"]

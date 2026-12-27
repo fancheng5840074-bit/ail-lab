@@ -22,7 +22,7 @@ from .proofs import guard
 TIMEOUT = t2.TIMEOUT
 
 
-def runtime(scratch):
+def runtime(scratch, *, until=None):
     rt = t2.Runtime.load(os.environ["AIL_MATHLIB"], scratch)
     # Forward only the local compiler settings, not model paths, profiles,
     # network credentials or unrelated tools from the invoking terminal.
@@ -32,6 +32,16 @@ def runtime(scratch):
     rt.env["PATH"] = os.pathsep.join([str(Path(rt.lean).parent),
                                        str(Path(os.getenv("SystemRoot", "/usr")) / "System32")])
     rt.env["TMP"] = rt.env["TEMP"] = str(scratch)
+    if until is not None:
+        def call(cwd, *args):
+            # A global wall clock cap applies even inside an individual compiler call.
+            left = until-time.time()
+            if left <= 0:
+                raise TimeoutError("machine deadline")
+            return subprocess.run([rt.lean, *args], cwd=cwd, env=rt.env, stdin=subprocess.DEVNULL,
+                                  capture_output=True, encoding="utf-8", errors="replace",
+                                  timeout=min(TIMEOUT, left))
+        rt.call = call
     return rt
 
 
@@ -70,8 +80,7 @@ def check_one(rt, folder, original, row, ref, job, start, cap, pool):
             result.update(status="invalid_submission", detail=str(exc))
             return result
         result["candidate_sha256"] = t2.digest(answer.encode())
-        stage = "proof"
-        result.update(stage=stage, compiler_calls=1)
+        result.update(stage="proof", compiler_calls=1)
         t0 = time.monotonic()
         candidate, report = t2.compile_file(rt, folder / "candidate", answer, False)
         result["compile_s"] = round(time.monotonic()-t0, 4)
@@ -168,6 +177,8 @@ def run(rt, jobs, pairs, out, *, parallel, cap, until, manifest):
                         result = check_one(rt, Path(name), original, row, ref, job, t0, cap,
                                            job["pool"])
                 save(log, result)
+                print(task, job["method"], job["attempt"], result["status"],
+                      result["seconds"], flush=True)
             print(task, "checked", len(group), flush=True)
 
     with concurrent.futures.ThreadPoolExecutor(parallel) as executor:
