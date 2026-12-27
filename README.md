@@ -53,13 +53,16 @@ T1 已冻结 [MathlibMPR-Prop 的 50 道题](phase1/frozen/tasks.jsonl)、评分
 
 轻量重排让 QR 前十净减少 87 个命中。MPR 按联合题面计分，重排仅净增 1 道完整覆盖，配对差的 95% 区间包含零。**44/69 题的候选池里本就缺少完整标注路线**，即使把这 100 个候选重新排序也无法补齐。详见[实验报告与个案](phase1/t3/README.md)和[复算步骤](phase1/t3/REPRODUCE.md)。
 
-预检允许原模板有证明空位。模型解题率仍未测。T4 将按原约定比较单次稠密检索 P3 与无外部检索 P0 的原题证明通过率。以下四条命令仅需 Python 3.11 标准库，可检查 T1/T2 冻结与验收、归档记录和 T3 检索主表。
+**T4 导入检查。** 在 50 题的 30 种导入环境中逐一查找全库声明。稠密检索的 2,500 个前 50 名位置中有 512 个名称查不到。只保留查到的名称后，完整路线覆盖从 11 题降至 9 题。[020 和 039 的 Lean 对照、五组数据与复核说明](phase1/t4/IMPORTS.md)。
+
+模板预检和标注覆盖均不能推算证明成功率。下列命令只需 Python 3.11 标准库，可检查冻结数据、T2 验收记录、T3 检索主表和 T4 导入范围。
 
 ```sh
 python -X utf8 phase1/freeze.py --check
 python -X utf8 -m unittest -v phase1.test_freeze phase1.test_validator
 python -X utf8 phase1/audit_results.py
 python -X utf8 phase1/t3/verify.py
+python -B -X utf8 -m unittest phase1.t4.test_t4
 ```
 
 ## 复现公共检索
