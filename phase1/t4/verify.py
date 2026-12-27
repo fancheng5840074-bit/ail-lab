@@ -5,6 +5,7 @@ import csv
 import gzip
 import hashlib
 import json
+from math import comb
 from pathlib import Path
 import textwrap
 
@@ -156,6 +157,10 @@ def verify(folder, plan_path=None):
             count = sum((int(scores[i,m]["shown_covered"]),int(i in wins))==(c,v) for i in goals)
             check(count==int(r[f"shown{c}_verified{v}"]), (m,c,v))
     pairs = table(folder/"paired.csv")
+    expected = {(m, "P0") for m in arms if m != "P0"}
+    expected.update(("P3", m) for m in ("P1", "P2_formal", "P2_informal", "P2_rrf60"))
+    expected.update({("P3_rerank", "P3"), ("P6", "P3")})
+    check(set(keyed(pairs, "method", "comparator")) == expected, "missing contrast")
     check([(r["method"],r["comparator"]) for r in pairs if r["primary"]=="1"]==[("P3","P0")],
           "primary comparison")
     for r in pairs:
@@ -164,6 +169,17 @@ def verify(folder, plan_path=None):
         for name,cell in (("both",(1,1)),("gained",(1,0)),("lost",(0,1)),("neither",(0,0))):
             check(int(r[name])==counts[cell], (m,n,name))
         check(float(r["net_pp"])==2*(counts[1,0]-counts[0,1]), (m,n,"paired effect"))
+        gained = [i for i in goals if (i, m) in ok and (i, n) not in ok]
+        lost = [i for i in goals if (i, n) in ok and (i, m) not in ok]
+        check(int(r["n"]) == len(goals) and gained == r["gained_ids"].split()
+              and lost == r["lost_ids"].split(), (m,n,"paired IDs"))
+        changes = len(gained) + len(lost)
+        tail = sum(comb(changes, j) for j in range(min(len(gained), len(lost)) + 1))
+        check(abs(float(r["exact_p"]) - min(1, 2*tail / 2**changes)) < 1e-8, (m,n,"sign test"))
+        if not changes:
+            check(r["degenerate"] == "1" and float(r["lo_pp"]) == float(r["hi_pp"]) == 0
+                  and abs((1 - float(r["discordance_upper95_pp"])/100)**len(goals)-.05) < 1e-6,
+                  (m,n,"zero discordance"))
     return dict(main_cells=len(primary), sensitivities=len(masked), removals=len(deleted),
                 attempts=len(logs), accepted_proofs=verified, solved_out_of_50=scores_by_arm)
 

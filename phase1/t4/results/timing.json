@@ -1,0 +1,40 @@
+{
+  "run_id": "t4-lean-local-v1",
+  "plan_sha256": "299bdbccbe809e3a5f69937d6dc40298708f47bad94a28b719ae48108f31235f",
+  "formal_config_commit": "a874b5d0a5b26a9415ac55a2c621a2c713f5c3b3",
+  "resolution_s": 1,
+  "machine_cap_s": 21600,
+  "deadline_utc": "2026-12-27T13:19:46Z",
+  "budget_through_serial_checks": {
+    "start_utc": "2026-12-27T07:19:46Z",
+    "end_utc": "2026-12-27T09:28:13Z",
+    "elapsed_s": 7707
+  },
+  "formal_run_including_archive": {
+    "start_utc": "2026-12-27T07:27:20Z",
+    "end_utc": "2026-12-27T08:58:26Z",
+    "elapsed_s": 5466
+  },
+  "separate_serial_review": {
+    "start_utc": "2026-12-27T08:58:37Z",
+    "end_utc": "2026-12-27T09:28:13Z",
+    "elapsed_s": 1776
+  },
+  "separate_review_affects_scores": false,
+  "serial_attempts": 30,
+  "serial_elapsed_sum_s": 1774.547,
+  "serial_statuses": {
+    "proof_compile_error": 29,
+    "timeout": 1
+  },
+  "serial_first_errors": {
+    "grind_rule_rejected": 1,
+    "grind_failed": 15,
+    "lean_heartbeats": 9,
+    "timeout": 1,
+    "missing_instance": 1,
+    "no_visible_error": 3
+  },
+  "serial_ledger_sha256": "5b0cf7bb4f0689d337355aae1978f63a7ad7a4228e4fb84c9b5c4a25f1a4c4cb",
+  "formal_checks_sha256": "e9dbc989adb36e47b8e7d6d208e08a369a7c43067764ccfca031699a74c91b0e"
+}

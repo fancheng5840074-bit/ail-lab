@@ -1,0 +1,128 @@
+{
+  "availability_s_before_run": 233.75,
+  "first_to_last_validation_s": 5458.4593,
+  "generation_fees": 0,
+  "infrastructure_sensitivity": {
+    "P0": {
+      "affected": [],
+      "most_if_all_affected_solved": 0,
+      "solved": 0
+    },
+    "P1": {
+      "affected": [
+        "mathlibmpr_078"
+      ],
+      "most_if_all_affected_solved": 1,
+      "solved": 0
+    },
+    "P2_formal": {
+      "affected": [
+        "mathlibmpr_010",
+        "mathlibmpr_011",
+        "mathlibmpr_037",
+        "mathlibmpr_038",
+        "mathlibmpr_072",
+        "mathlibmpr_076",
+        "mathlibmpr_080",
+        "mathlibmpr_082"
+      ],
+      "most_if_all_affected_solved": 8,
+      "solved": 0
+    },
+    "P2_informal": {
+      "affected": [
+        "mathlibmpr_031",
+        "mathlibmpr_051",
+        "mathlibmpr_072",
+        "mathlibmpr_076",
+        "mathlibmpr_080",
+        "mathlibmpr_082"
+      ],
+      "most_if_all_affected_solved": 6,
+      "solved": 0
+    },
+    "P2_rrf60": {
+      "affected": [
+        "mathlibmpr_010",
+        "mathlibmpr_076",
+        "mathlibmpr_080"
+      ],
+      "most_if_all_affected_solved": 3,
+      "solved": 0
+    },
+    "P3": {
+      "affected": [
+        "mathlibmpr_028",
+        "mathlibmpr_068",
+        "mathlibmpr_076",
+        "mathlibmpr_082"
+      ],
+      "most_if_all_affected_solved": 4,
+      "solved": 0
+    },
+    "P3_rerank": {
+      "affected": [
+        "mathlibmpr_006",
+        "mathlibmpr_034",
+        "mathlibmpr_038",
+        "mathlibmpr_075",
+        "mathlibmpr_080",
+        "mathlibmpr_082"
+      ],
+      "most_if_all_affected_solved": 6,
+      "solved": 0
+    },
+    "P6": {
+      "affected": [
+        "mathlibmpr_080"
+      ],
+      "most_if_all_affected_solved": 1,
+      "solved": 0
+    }
+  },
+  "lean_threads": 2,
+  "live_retrieval_calls": 0,
+  "model_calls": 0,
+  "model_download_bytes": 0,
+  "model_tokens": 0,
+  "packing_s": 10.781,
+  "parallel_tasks": 4,
+  "script_setup_s": 0.311,
+  "stages": {
+    "core": {
+      "attempts": 704,
+      "candidate_sum_s": 16134.233,
+      "compiles": 704,
+      "inspections": 0,
+      "statuses": {
+        "environment_error": 28,
+        "proof_compile_error": 675,
+        "timeout": 1
+      }
+    },
+    "diagnostic": {
+      "attempts": 100,
+      "candidate_sum_s": 2138.215,
+      "compiles": 100,
+      "inspections": 0,
+      "statuses": {
+        "environment_error": 1,
+        "proof_compile_error": 99
+      }
+    },
+    "drop": {
+      "attempts": 6,
+      "candidate_sum_s": 118.327,
+      "compiles": 6,
+      "inspections": 0,
+      "statuses": {
+        "proof_compile_error": 6
+      }
+    }
+  },
+  "stages_wall_s": 5450.1511,
+  "tactic_preflight_s": 144.688,
+  "template_compiles": 103,
+  "template_sum_s": 2109.627,
+  "wall_cap_s": 21600
+}

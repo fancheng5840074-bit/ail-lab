@@ -6,6 +6,7 @@ from collections import Counter, defaultdict
 import gzip
 import json
 from pathlib import Path
+import re
 from statistics import mean
 
 from . import contexts as cx, diagnostics as dx, inventory as iv, packet, plot, report
@@ -75,8 +76,15 @@ def first_error(check):
     """First visible error in T2's retained output. Earlier backtracking is hidden."""
     if check["status"] != "proof_compile_error":
         return check["status"]
-    message = next((s.split("error:", 1)[-1].strip().lower()
-                    for s in check.get("detail", "").splitlines() if "error:" in s), "")
+    # Lean emits both "error:" and named diagnostics such as
+    # "error(lean.synthInstanceFailed):". Do not count a later fallback instead.
+    text = check.get("detail", "")
+    hit = re.search(r"\berror(?:\([^) \n]+\))?:[ \t]*(.*)", text)
+    message = hit[1].strip().lower() if hit else ""
+    if message.endswith("nested error:"):
+        message += " " + text[hit.end():].lstrip().partition("\n")[0].lower()
+    if "failed to synthesize" in message or "typeclass instance" in message:
+        return "missing_instance"
     if "invalid `grind` theorem" in message:
         return "grind_rule_rejected"
     if "heartbeats" in message or "(deterministic) timeout" in message:
@@ -109,7 +117,8 @@ def sensitivities(contexts, checks, engines):
         parent, variant = method.rsplit("_", 1)
         if variant not in ("drop", "mask"):
             raise ValueError("unknown sensitivity")
-        old = contexts[i, parent]["shown"]
+        base = contexts[i, parent]
+        old = base["shown"]
         new = ctx["shown"]
         removed = [n for n in old if n not in new]
         added = [n for n in new if n not in old]
@@ -119,7 +128,10 @@ def sensitivities(contexts, checks, engines):
             return [checks[i, m, k + 1]["status"] for k in range(len(engines))]
         before, after = result(parent), result(method)
         rows.append(dict(id=i, method=method, parent=parent, reason=ctx.get("reason", "masked_query"),
+                         top50_retained=(len(set(base["pool"]) & set(ctx["pool"])) if variant == "mask"
+                                         else None),
                          n_before=len(old), n_after=len(new), retained=len(old)-len(removed),
+                         identical_order=int(old == new),
                          chars_before=sum(map(len, old)), chars_after=sum(map(len, new)),
                          removed=" ".join(removed), added=" ".join(added),
                          verified_before=int("verified" in before), verified_after=int("verified" in after),

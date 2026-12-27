@@ -1,0 +1,6 @@
+id,method,parent,reason,top50_retained,n_before,n_after,retained,identical_order,chars_before,chars_after,removed,added,verified_before,verified_after,before,after
+mathlibmpr_027,P3_mask,P3,masked_query,47,14,14,14,1,388,388,,,0,0,proof_compile_error proof_compile_error,proof_compile_error proof_compile_error
+mathlibmpr_027,P3_rerank_mask,P3_rerank,masked_query,45,16,14,14,0,427,388,Polynomial.eval_mul Polynomial.aeval_mul,,0,0,proof_compile_error proof_compile_error,proof_compile_error proof_compile_error
+mathlibmpr_011,P3_drop,P3,first_theorem,,16,16,15,0,444,444,RCLike.iInter_halfSpaces_eq,ProperCone.innerDual_insert,0,0,proof_compile_error proof_compile_error,proof_compile_error proof_compile_error
+mathlibmpr_015,P3_drop,P3,first_theorem,,16,16,15,0,498,498,EuclideanGeometry.angle_eq_iff_oangle_eq_or_wbtw,IsBoundedBilinearMap.toContinuousLinearMap_apply,0,0,proof_compile_error proof_compile_error,proof_compile_error proof_compile_error
+mathlibmpr_019,P3_drop,P3,first_theorem,,15,15,14,0,740,740,MeasureTheory.IsStoppingTime.measurableSpace_min_const,MeasureTheory.eLpNorm_le_eLpNorm_mul_rpow_measure_univ,0,0,proof_compile_error proof_compile_error,proof_compile_error proof_compile_error

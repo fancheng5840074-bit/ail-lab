@@ -1,0 +1,31 @@
+method,stage,tasks,positions,macro_recall,covered,covered_ids
+P2_formal,top50,50,2500,0.2942381,9,mathlibmpr_003 mathlibmpr_010 mathlibmpr_011 mathlibmpr_012 mathlibmpr_018 mathlibmpr_020 mathlibmpr_030 mathlibmpr_039 mathlibmpr_078
+P2_formal,present,50,1821,0.25757143,7,mathlibmpr_003 mathlibmpr_010 mathlibmpr_011 mathlibmpr_012 mathlibmpr_018 mathlibmpr_030 mathlibmpr_078
+P2_formal,eligible,50,1498,0.25757143,7,mathlibmpr_003 mathlibmpr_010 mathlibmpr_011 mathlibmpr_012 mathlibmpr_018 mathlibmpr_030 mathlibmpr_078
+P2_formal,shown,50,726,0.19519048,5,mathlibmpr_003 mathlibmpr_010 mathlibmpr_011 mathlibmpr_012 mathlibmpr_030
+P2_formal,count_only,50,752,0.19519048,5,mathlibmpr_003 mathlibmpr_010 mathlibmpr_011 mathlibmpr_012 mathlibmpr_030
+P2_formal,characters_only,50,862,0.21471429,5,mathlibmpr_003 mathlibmpr_010 mathlibmpr_011 mathlibmpr_012 mathlibmpr_030
+P2_informal,top50,50,2500,0.26740476,8,mathlibmpr_003 mathlibmpr_010 mathlibmpr_011 mathlibmpr_012 mathlibmpr_028 mathlibmpr_039 mathlibmpr_060 mathlibmpr_063
+P2_informal,present,50,1873,0.24788095,5,mathlibmpr_003 mathlibmpr_010 mathlibmpr_011 mathlibmpr_012 mathlibmpr_060
+P2_informal,eligible,50,1565,0.24788095,5,mathlibmpr_003 mathlibmpr_010 mathlibmpr_011 mathlibmpr_012 mathlibmpr_060
+P2_informal,shown,50,734,0.20066667,4,mathlibmpr_003 mathlibmpr_010 mathlibmpr_011 mathlibmpr_012
+P2_informal,count_only,50,743,0.20066667,4,mathlibmpr_003 mathlibmpr_010 mathlibmpr_011 mathlibmpr_012
+P2_informal,characters_only,50,891,0.20352381,4,mathlibmpr_003 mathlibmpr_010 mathlibmpr_011 mathlibmpr_012
+P2_rrf60,top50,50,2500,0.31942857,8,mathlibmpr_003 mathlibmpr_010 mathlibmpr_011 mathlibmpr_012 mathlibmpr_020 mathlibmpr_030 mathlibmpr_039 mathlibmpr_063
+P2_rrf60,present,50,1871,0.27990476,5,mathlibmpr_003 mathlibmpr_010 mathlibmpr_011 mathlibmpr_012 mathlibmpr_030
+P2_rrf60,eligible,50,1563,0.27990476,5,mathlibmpr_003 mathlibmpr_010 mathlibmpr_011 mathlibmpr_012 mathlibmpr_030
+P2_rrf60,shown,50,739,0.21269048,5,mathlibmpr_003 mathlibmpr_010 mathlibmpr_011 mathlibmpr_012 mathlibmpr_030
+P2_rrf60,count_only,50,765,0.21769048,5,mathlibmpr_003 mathlibmpr_010 mathlibmpr_011 mathlibmpr_012 mathlibmpr_030
+P2_rrf60,characters_only,50,882,0.22935714,5,mathlibmpr_003 mathlibmpr_010 mathlibmpr_011 mathlibmpr_012 mathlibmpr_030
+P3,top50,50,2500,0.37209524,11,mathlibmpr_003 mathlibmpr_010 mathlibmpr_011 mathlibmpr_012 mathlibmpr_020 mathlibmpr_028 mathlibmpr_030 mathlibmpr_039 mathlibmpr_060 mathlibmpr_079 mathlibmpr_080
+P3,present,50,1988,0.33542857,9,mathlibmpr_003 mathlibmpr_010 mathlibmpr_011 mathlibmpr_012 mathlibmpr_028 mathlibmpr_030 mathlibmpr_060 mathlibmpr_079 mathlibmpr_080
+P3,eligible,50,1621,0.33542857,9,mathlibmpr_003 mathlibmpr_010 mathlibmpr_011 mathlibmpr_012 mathlibmpr_028 mathlibmpr_030 mathlibmpr_060 mathlibmpr_079 mathlibmpr_080
+P3,shown,50,759,0.29388095,5,mathlibmpr_003 mathlibmpr_010 mathlibmpr_011 mathlibmpr_012 mathlibmpr_030
+P3,count_only,50,772,0.29388095,5,mathlibmpr_003 mathlibmpr_010 mathlibmpr_011 mathlibmpr_012 mathlibmpr_030
+P3,characters_only,50,969,0.30840476,6,mathlibmpr_003 mathlibmpr_010 mathlibmpr_011 mathlibmpr_012 mathlibmpr_030 mathlibmpr_079
+P3_rerank,top50,50,2500,0.4132381,12,mathlibmpr_003 mathlibmpr_010 mathlibmpr_012 mathlibmpr_015 mathlibmpr_019 mathlibmpr_020 mathlibmpr_028 mathlibmpr_030 mathlibmpr_039 mathlibmpr_060 mathlibmpr_079 mathlibmpr_080
+P3_rerank,present,50,2008,0.37657143,10,mathlibmpr_003 mathlibmpr_010 mathlibmpr_012 mathlibmpr_015 mathlibmpr_019 mathlibmpr_028 mathlibmpr_030 mathlibmpr_060 mathlibmpr_079 mathlibmpr_080
+P3_rerank,eligible,50,1671,0.36657143,9,mathlibmpr_003 mathlibmpr_010 mathlibmpr_012 mathlibmpr_015 mathlibmpr_028 mathlibmpr_030 mathlibmpr_060 mathlibmpr_079 mathlibmpr_080
+P3_rerank,shown,50,759,0.25440476,5,mathlibmpr_003 mathlibmpr_010 mathlibmpr_012 mathlibmpr_030 mathlibmpr_060
+P3_rerank,count_only,50,772,0.26107143,5,mathlibmpr_003 mathlibmpr_010 mathlibmpr_012 mathlibmpr_030 mathlibmpr_060
+P3_rerank,characters_only,50,1011,0.2827381,7,mathlibmpr_003 mathlibmpr_010 mathlibmpr_012 mathlibmpr_028 mathlibmpr_030 mathlibmpr_060 mathlibmpr_079

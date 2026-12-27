@@ -1,0 +1,147 @@
+{
+  "check_environments": [
+    {
+      "cap_s": 1200,
+      "inputs": "c6b32c96d1e38c0afc1bdf0ccf19d620e1535ffdd6c9a845f7cbf2c980d915b7",
+      "inspector": "16ef5916e60a2c11736bc05904a951e5073c01a2ef443762cb4fcb74322b9d83",
+      "library": "1c3b5575d48d7f54b4f7c5245ea39e9f0a11df078417f9be0f05cf6db8ab88f5",
+      "manifest": "299bdbccbe809e3a5f69937d6dc40298708f47bad94a28b719ae48108f31235f",
+      "parallel": 4,
+      "part": "core",
+      "runtime": {
+        "architecture": "AMD64",
+        "dependencies": {
+          "Cli": "28e0856d4424863a85b18f38868c5420c55f9bae",
+          "LeanSearchClient": "5ce7f0a355f522a952a3d678d696bd563bb4fd28",
+          "Qq": "23324752757bf28124a518ec284044c8db79fee5",
+          "aesop": "f08e838d4f9aea519f3cde06260cfb686fd4bab0",
+          "batteries": "cabbb5a025bfbbc50af9184ed2dfdde6ea4f53a7",
+          "importGraph": "875ad9d88ed684e39c16bdea260e6ecfa15afd60",
+          "plausible": "7311586e1a56af887b1081d05e80c11b6c41d212",
+          "proofwidgets": "6d65c6e0a25b8a52c13c3adeb63ecde3bfbb6294"
+        },
+        "lake_manifest_sha256": "42dfe5d07d5932e6b73c70b56160d66c961dbcaf51fc6fef14c3cfc6bd994fab",
+        "lean": "Lean (version 4.28.0-rc1, x86_64-w64-windows-gnu, commit 3b0f2862196c6a8af9eb0025ee650252694013dd, Release)",
+        "lean_commit": "3b0f2862196c6a8af9eb0025ee650252694013dd",
+        "lean_threads": 2,
+        "mathlib_commit": "5352afccd6866369be9de43f5b7ec47203555f44",
+        "mathlib_olean_present": true,
+        "platform": "Windows",
+        "python": "3.11.5",
+        "timeout_s": 600
+      },
+      "validator": "e43242d9bf36b0b360803c388bf3554fac149c9a84178ab4f9b887c102270492"
+    },
+    {
+      "cap_s": 1200,
+      "inputs": "41184458dc9364973711052f1c61fc61bde2fbbb908cd77d97fdd0844f1cd7f8",
+      "inspector": "16ef5916e60a2c11736bc05904a951e5073c01a2ef443762cb4fcb74322b9d83",
+      "library": "1c3b5575d48d7f54b4f7c5245ea39e9f0a11df078417f9be0f05cf6db8ab88f5",
+      "manifest": "299bdbccbe809e3a5f69937d6dc40298708f47bad94a28b719ae48108f31235f",
+      "parallel": 4,
+      "part": "diagnostic",
+      "runtime": {
+        "architecture": "AMD64",
+        "dependencies": {
+          "Cli": "28e0856d4424863a85b18f38868c5420c55f9bae",
+          "LeanSearchClient": "5ce7f0a355f522a952a3d678d696bd563bb4fd28",
+          "Qq": "23324752757bf28124a518ec284044c8db79fee5",
+          "aesop": "f08e838d4f9aea519f3cde06260cfb686fd4bab0",
+          "batteries": "cabbb5a025bfbbc50af9184ed2dfdde6ea4f53a7",
+          "importGraph": "875ad9d88ed684e39c16bdea260e6ecfa15afd60",
+          "plausible": "7311586e1a56af887b1081d05e80c11b6c41d212",
+          "proofwidgets": "6d65c6e0a25b8a52c13c3adeb63ecde3bfbb6294"
+        },
+        "lake_manifest_sha256": "42dfe5d07d5932e6b73c70b56160d66c961dbcaf51fc6fef14c3cfc6bd994fab",
+        "lean": "Lean (version 4.28.0-rc1, x86_64-w64-windows-gnu, commit 3b0f2862196c6a8af9eb0025ee650252694013dd, Release)",
+        "lean_commit": "3b0f2862196c6a8af9eb0025ee650252694013dd",
+        "lean_threads": 2,
+        "mathlib_commit": "5352afccd6866369be9de43f5b7ec47203555f44",
+        "mathlib_olean_present": true,
+        "platform": "Windows",
+        "python": "3.11.5",
+        "timeout_s": 600
+      },
+      "validator": "e43242d9bf36b0b360803c388bf3554fac149c9a84178ab4f9b887c102270492"
+    },
+    {
+      "cap_s": 1200,
+      "inputs": "3631267eeffb3c721e6b7c9deed4b7ee67e9a53436e5b52d88ce2723038bf6d4",
+      "inspector": "16ef5916e60a2c11736bc05904a951e5073c01a2ef443762cb4fcb74322b9d83",
+      "library": "1c3b5575d48d7f54b4f7c5245ea39e9f0a11df078417f9be0f05cf6db8ab88f5",
+      "manifest": "299bdbccbe809e3a5f69937d6dc40298708f47bad94a28b719ae48108f31235f",
+      "parallel": 4,
+      "part": "drop",
+      "runtime": {
+        "architecture": "AMD64",
+        "dependencies": {
+          "Cli": "28e0856d4424863a85b18f38868c5420c55f9bae",
+          "LeanSearchClient": "5ce7f0a355f522a952a3d678d696bd563bb4fd28",
+          "Qq": "23324752757bf28124a518ec284044c8db79fee5",
+          "aesop": "f08e838d4f9aea519f3cde06260cfb686fd4bab0",
+          "batteries": "cabbb5a025bfbbc50af9184ed2dfdde6ea4f53a7",
+          "importGraph": "875ad9d88ed684e39c16bdea260e6ecfa15afd60",
+          "plausible": "7311586e1a56af887b1081d05e80c11b6c41d212",
+          "proofwidgets": "6d65c6e0a25b8a52c13c3adeb63ecde3bfbb6294"
+        },
+        "lake_manifest_sha256": "42dfe5d07d5932e6b73c70b56160d66c961dbcaf51fc6fef14c3cfc6bd994fab",
+        "lean": "Lean (version 4.28.0-rc1, x86_64-w64-windows-gnu, commit 3b0f2862196c6a8af9eb0025ee650252694013dd, Release)",
+        "lean_commit": "3b0f2862196c6a8af9eb0025ee650252694013dd",
+        "lean_threads": 2,
+        "mathlib_commit": "5352afccd6866369be9de43f5b7ec47203555f44",
+        "mathlib_olean_present": true,
+        "platform": "Windows",
+        "python": "3.11.5",
+        "timeout_s": 600
+      },
+      "validator": "e43242d9bf36b0b360803c388bf3554fac149c9a84178ab4f9b887c102270492"
+    }
+  ],
+  "checker_times": [
+    {
+      "job_setup_s": 0.281,
+      "mode": "core",
+      "start_utc_s": 1798356447.2404008,
+      "validation_s": 4529.936
+    },
+    {
+      "job_setup_s": 0.015,
+      "mode": "diagnostic",
+      "start_utc_s": 1798360981.3744793,
+      "validation_s": 833.3233
+    },
+    {
+      "job_setup_s": 0.015,
+      "mode": "drop",
+      "start_utc_s": 1798361818.8078914,
+      "validation_s": 86.8918
+    }
+  ],
+  "packing": [
+    {
+      "catalog_s": 2.796,
+      "contexts_sha256": "77a6f9d6df0253de462659a9f347fda9c7e9adc5414a1302d2cae9d01ff405e1",
+      "elapsed_s": 4.968,
+      "mode": "core",
+      "packets": 352,
+      "signatures_sha256": "b7a9c1e867b53fbd912aa8993c71158a70af66f9c73bf717ad5fafeb98301d55"
+    },
+    {
+      "catalog_s": 2.828,
+      "contexts_sha256": "c62c812550a253c2297194e34b4b45fbc45e51a5d2b78be0f4c7027a8e6dd2b8",
+      "elapsed_s": 2.922,
+      "mode": "diagnostic",
+      "packets": 50,
+      "signatures_sha256": "a22cb7c2e75b4b62d59e136bfb05ac4cddf067932ffa327dfad8b8c5d4dc4f6c"
+    },
+    {
+      "catalog_s": 2.781,
+      "contexts_sha256": "8225ea9dab6c1f735ac3b363b07f0e14d28b54ab99941366da2d0a74b651de89",
+      "elapsed_s": 2.891,
+      "mode": "drop",
+      "packets": 3,
+      "signatures_sha256": "83137e12ec28c7d36a5c8a251ca3896666acc00cb8926cbcfdf3590999dfb30b"
+    }
+  ],
+  "plan_sha256": "299bdbccbe809e3a5f69937d6dc40298708f47bad94a28b719ae48108f31235f"
+}

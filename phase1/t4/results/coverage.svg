@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="540" viewBox="0 0 1220 540" role="img" aria-labelledby="t d">
+<title id="t">前 50 名中的完整路线，有多少能送进证明器？</title>
+<desc id="d">50 道原题中，16 题至少在一种检索方法中完整覆盖，6 题在筛选后仍有一种方法保留完整路线。颜色表示失去覆盖的步骤。</desc>
+<rect width="1220" height="540" fill="#fff"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif">
+<text x="34" y="47" font-size="29" font-weight="700" text-anchor="start" fill="#142c3b">前 50 名中的完整路线，有多少能送进证明器？</text>
+<text x="34" y="82" font-size="18" font-weight="400" text-anchor="start" fill="#415b6b">50 题中有 16 题至少被一种方法完整覆盖。筛选后只剩 6 题。列号对应原题编号，省略五种方法均未完整覆盖的题。</text>
+<text x="34" y="132" font-size="17" font-weight="600" text-anchor="start" fill="#415b6b">检索方法</text>
+<text x="1122" y="132" font-size="17" font-weight="600" text-anchor="middle" fill="#415b6b">原始 → 送入</text>
+<text x="203.9" y="132" font-size="17" font-weight="600" text-anchor="middle" fill="#415b6b">003</text>
+<text x="257.6" y="132" font-size="17" font-weight="600" text-anchor="middle" fill="#415b6b">010</text>
+<text x="311.4" y="132" font-size="17" font-weight="600" text-anchor="middle" fill="#415b6b">011</text>
+<text x="365.1" y="132" font-size="17" font-weight="600" text-anchor="middle" fill="#415b6b">012</text>
+<text x="418.9" y="132" font-size="17" font-weight="600" text-anchor="middle" fill="#415b6b">015</text>
+<text x="472.6" y="132" font-size="17" font-weight="600" text-anchor="middle" fill="#415b6b">018</text>
+<text x="526.4" y="132" font-size="17" font-weight="600" text-anchor="middle" fill="#415b6b">019</text>
+<text x="580.1" y="132" font-size="17" font-weight="600" text-anchor="middle" fill="#415b6b">020</text>
+<text x="633.9" y="132" font-size="17" font-weight="600" text-anchor="middle" fill="#415b6b">028</text>
+<text x="687.6" y="132" font-size="17" font-weight="600" text-anchor="middle" fill="#415b6b">030</text>
+<text x="741.4" y="132" font-size="17" font-weight="600" text-anchor="middle" fill="#415b6b">039</text>
+<text x="795.1" y="132" font-size="17" font-weight="600" text-anchor="middle" fill="#415b6b">060</text>
+<text x="848.9" y="132" font-size="17" font-weight="600" text-anchor="middle" fill="#415b6b">063</text>
+<text x="902.6" y="132" font-size="17" font-weight="600" text-anchor="middle" fill="#415b6b">078</text>
+<text x="956.4" y="132" font-size="17" font-weight="600" text-anchor="middle" fill="#415b6b">079</text>
+<text x="1010.1" y="132" font-size="17" font-weight="600" text-anchor="middle" fill="#415b6b">080</text>
+<text x="34" y="177" font-size="20" font-weight="600" text-anchor="start" fill="#142c3b">稠密检索</text>
+<rect x="180.0" y="148" width="47.8" height="44" rx="5" fill="#00685e"/>
+<text x="203.9" y="176.0" font-size="18" font-weight="600" text-anchor="middle" fill="#ffffff">全</text>
+<rect x="233.8" y="148" width="47.8" height="44" rx="5" fill="#00685e"/>
+<text x="257.7" y="176.0" font-size="18" font-weight="600" text-anchor="middle" fill="#ffffff">全</text>
+<rect x="287.5" y="148" width="47.8" height="44" rx="5" fill="#00685e"/>
+<text x="311.4" y="176.0" font-size="18" font-weight="600" text-anchor="middle" fill="#ffffff">全</text>
+<rect x="341.2" y="148" width="47.8" height="44" rx="5" fill="#00685e"/>
+<text x="365.09999999999997" y="176.0" font-size="18" font-weight="600" text-anchor="middle" fill="#ffffff">全</text>
+<rect x="395.0" y="148" width="47.8" height="44" rx="5" fill="#edf1f4"/>
+<text x="418.9" y="176.0" font-size="18" font-weight="600" text-anchor="middle" fill="#798993">—</text>
+<rect x="448.8" y="148" width="47.8" height="44" rx="5" fill="#edf1f4"/>
+<text x="472.7" y="176.0" font-size="18" font-weight="600" text-anchor="middle" fill="#798993">—</text>
+<rect x="502.5" y="148" width="47.8" height="44" rx="5" fill="#edf1f4"/>
+<text x="526.4" y="176.0" font-size="18" font-weight="600" text-anchor="middle" fill="#798993">—</text>
+<rect x="556.2" y="148" width="47.8" height="44" rx="5" fill="#fce1cd"/>
+<text x="580.1" y="176.0" font-size="18" font-weight="600" text-anchor="middle" fill="#85340a">导</text>
+<rect x="610.0" y="148" width="47.8" height="44" rx="5" fill="#d8e7fd"/>
+<text x="633.9" y="176.0" font-size="18" font-weight="600" text-anchor="middle" fill="#274d8d">限</text>
+<rect x="663.8" y="148" width="47.8" height="44" rx="5" fill="#00685e"/>
+<text x="687.6999999999999" y="176.0" font-size="18" font-weight="600" text-anchor="middle" fill="#ffffff">全</text>
+<rect x="717.5" y="148" width="47.8" height="44" rx="5" fill="#fce1cd"/>
+<text x="741.4" y="176.0" font-size="18" font-weight="600" text-anchor="middle" fill="#85340a">导</text>
+<rect x="771.2" y="148" width="47.8" height="44" rx="5" fill="#d8e7fd"/>
+<text x="795.1" y="176.0" font-size="18" font-weight="600" text-anchor="middle" fill="#274d8d">限</text>
+<rect x="825.0" y="148" width="47.8" height="44" rx="5" fill="#edf1f4"/>
+<text x="848.9" y="176.0" font-size="18" font-weight="600" text-anchor="middle" fill="#798993">—</text>
+<rect x="878.8" y="148" width="47.8" height="44" rx="5" fill="#edf1f4"/>
+<text x="902.6999999999999" y="176.0" font-size="18" font-weight="600" text-anchor="middle" fill="#798993">—</text>
+<rect x="932.5" y="148" width="47.8" height="44" rx="5" fill="#d8e7fd"/>
+<text x="956.4" y="176.0" font-size="18" font-weight="600" text-anchor="middle" fill="#274d8d">限</text>
+<rect x="986.2" y="148" width="47.8" height="44" rx="5" fill="#d8e7fd"/>
+<text x="1010.1" y="176.0" font-size="18" font-weight="600" text-anchor="middle" fill="#274d8d">限</text>
+<text x="1122" y="177" font-size="21" font-weight="600" text-anchor="middle" fill="#142c3b">11 → 5</text>
+<text x="34" y="229" font-size="20" font-weight="600" text-anchor="start" fill="#142c3b">稠密加重排</text>
+<rect x="180.0" y="200" width="47.8" height="44" rx="5" fill="#00685e"/>
+<text x="203.9" y="228.0" font-size="18" font-weight="600" text-anchor="middle" fill="#ffffff">全</text>
+<rect x="233.8" y="200" width="47.8" height="44" rx="5" fill="#00685e"/>
+<text x="257.7" y="228.0" font-size="18" font-weight="600" text-anchor="middle" fill="#ffffff">全</text>
+<rect x="287.5" y="200" width="47.8" height="44" rx="5" fill="#edf1f4"/>
+<text x="311.4" y="228.0" font-size="18" font-weight="600" text-anchor="middle" fill="#798993">—</text>
+<rect x="341.2" y="200" width="47.8" height="44" rx="5" fill="#00685e"/>
+<text x="365.09999999999997" y="228.0" font-size="18" font-weight="600" text-anchor="middle" fill="#ffffff">全</text>
+<rect x="395.0" y="200" width="47.8" height="44" rx="5" fill="#d8e7fd"/>
+<text x="418.9" y="228.0" font-size="18" font-weight="600" text-anchor="middle" fill="#274d8d">限</text>
+<rect x="448.8" y="200" width="47.8" height="44" rx="5" fill="#edf1f4"/>
+<text x="472.7" y="228.0" font-size="18" font-weight="600" text-anchor="middle" fill="#798993">—</text>
+<rect x="502.5" y="200" width="47.8" height="44" rx="5" fill="#ede2fa"/>
+<text x="526.4" y="228.0" font-size="18" font-weight="600" text-anchor="middle" fill="#62438c">类</text>
+<rect x="556.2" y="200" width="47.8" height="44" rx="5" fill="#fce1cd"/>
+<text x="580.1" y="228.0" font-size="18" font-weight="600" text-anchor="middle" fill="#85340a">导</text>
+<rect x="610.0" y="200" width="47.8" height="44" rx="5" fill="#d8e7fd"/>
+<text x="633.9" y="228.0" font-size="18" font-weight="600" text-anchor="middle" fill="#274d8d">限</text>
+<rect x="663.8" y="200" width="47.8" height="44" rx="5" fill="#00685e"/>
+<text x="687.6999999999999" y="228.0" font-size="18" font-weight="600" text-anchor="middle" fill="#ffffff">全</text>
+<rect x="717.5" y="200" width="47.8" height="44" rx="5" fill="#fce1cd"/>
+<text x="741.4" y="228.0" font-size="18" font-weight="600" text-anchor="middle" fill="#85340a">导</text>
+<rect x="771.2" y="200" width="47.8" height="44" rx="5" fill="#00685e"/>
+<text x="795.1" y="228.0" font-size="18" font-weight="600" text-anchor="middle" fill="#ffffff">全</text>
+<rect x="825.0" y="200" width="47.8" height="44" rx="5" fill="#edf1f4"/>
+<text x="848.9" y="228.0" font-size="18" font-weight="600" text-anchor="middle" fill="#798993">—</text>
+<rect x="878.8" y="200" width="47.8" height="44" rx="5" fill="#edf1f4"/>
+<text x="902.6999999999999" y="228.0" font-size="18" font-weight="600" text-anchor="middle" fill="#798993">—</text>
+<rect x="932.5" y="200" width="47.8" height="44" rx="5" fill="#d8e7fd"/>
+<text x="956.4" y="228.0" font-size="18" font-weight="600" text-anchor="middle" fill="#274d8d">限</text>
+<rect x="986.2" y="200" width="47.8" height="44" rx="5" fill="#d8e7fd"/>
+<text x="1010.1" y="228.0" font-size="18" font-weight="600" text-anchor="middle" fill="#274d8d">限</text>
+<text x="1122" y="229" font-size="21" font-weight="600" text-anchor="middle" fill="#142c3b">12 → 5</text>
+<text x="34" y="281" font-size="20" font-weight="600" text-anchor="start" fill="#142c3b">签名 BM25</text>
+<rect x="180.0" y="252" width="47.8" height="44" rx="5" fill="#00685e"/>
+<text x="203.9" y="280.0" font-size="18" font-weight="600" text-anchor="middle" fill="#ffffff">全</text>
+<rect x="233.8" y="252" width="47.8" height="44" rx="5" fill="#00685e"/>
+<text x="257.7" y="280.0" font-size="18" font-weight="600" text-anchor="middle" fill="#ffffff">全</text>
+<rect x="287.5" y="252" width="47.8" height="44" rx="5" fill="#00685e"/>
+<text x="311.4" y="280.0" font-size="18" font-weight="600" text-anchor="middle" fill="#ffffff">全</text>
+<rect x="341.2" y="252" width="47.8" height="44" rx="5" fill="#00685e"/>
+<text x="365.09999999999997" y="280.0" font-size="18" font-weight="600" text-anchor="middle" fill="#ffffff">全</text>
+<rect x="395.0" y="252" width="47.8" height="44" rx="5" fill="#edf1f4"/>
+<text x="418.9" y="280.0" font-size="18" font-weight="600" text-anchor="middle" fill="#798993">—</text>
+<rect x="448.8" y="252" width="47.8" height="44" rx="5" fill="#d8e7fd"/>
+<text x="472.7" y="280.0" font-size="18" font-weight="600" text-anchor="middle" fill="#274d8d">限</text>
+<rect x="502.5" y="252" width="47.8" height="44" rx="5" fill="#edf1f4"/>
+<text x="526.4" y="280.0" font-size="18" font-weight="600" text-anchor="middle" fill="#798993">—</text>
+<rect x="556.2" y="252" width="47.8" height="44" rx="5" fill="#fce1cd"/>
+<text x="580.1" y="280.0" font-size="18" font-weight="600" text-anchor="middle" fill="#85340a">导</text>
+<rect x="610.0" y="252" width="47.8" height="44" rx="5" fill="#edf1f4"/>
+<text x="633.9" y="280.0" font-size="18" font-weight="600" text-anchor="middle" fill="#798993">—</text>
+<rect x="663.8" y="252" width="47.8" height="44" rx="5" fill="#00685e"/>
+<text x="687.6999999999999" y="280.0" font-size="18" font-weight="600" text-anchor="middle" fill="#ffffff">全</text>
+<rect x="717.5" y="252" width="47.8" height="44" rx="5" fill="#fce1cd"/>
+<text x="741.4" y="280.0" font-size="18" font-weight="600" text-anchor="middle" fill="#85340a">导</text>
+<rect x="771.2" y="252" width="47.8" height="44" rx="5" fill="#edf1f4"/>
+<text x="795.1" y="280.0" font-size="18" font-weight="600" text-anchor="middle" fill="#798993">—</text>
+<rect x="825.0" y="252" width="47.8" height="44" rx="5" fill="#edf1f4"/>
+<text x="848.9" y="280.0" font-size="18" font-weight="600" text-anchor="middle" fill="#798993">—</text>
+<rect x="878.8" y="252" width="47.8" height="44" rx="5" fill="#d8e7fd"/>
+<text x="902.6999999999999" y="280.0" font-size="18" font-weight="600" text-anchor="middle" fill="#274d8d">限</text>
+<rect x="932.5" y="252" width="47.8" height="44" rx="5" fill="#edf1f4"/>
+<text x="956.4" y="280.0" font-size="18" font-weight="600" text-anchor="middle" fill="#798993">—</text>
+<rect x="986.2" y="252" width="47.8" height="44" rx="5" fill="#edf1f4"/>
+<text x="1010.1" y="280.0" font-size="18" font-weight="600" text-anchor="middle" fill="#798993">—</text>
+<text x="1122" y="281" font-size="21" font-weight="600" text-anchor="middle" fill="#142c3b">9 → 5</text>
+<text x="34" y="333" font-size="20" font-weight="600" text-anchor="start" fill="#142c3b">描述 BM25</text>
+<rect x="180.0" y="304" width="47.8" height="44" rx="5" fill="#00685e"/>
+<text x="203.9" y="332.0" font-size="18" font-weight="600" text-anchor="middle" fill="#ffffff">全</text>
+<rect x="233.8" y="304" width="47.8" height="44" rx="5" fill="#00685e"/>
+<text x="257.7" y="332.0" font-size="18" font-weight="600" text-anchor="middle" fill="#ffffff">全</text>
+<rect x="287.5" y="304" width="47.8" height="44" rx="5" fill="#00685e"/>
+<text x="311.4" y="332.0" font-size="18" font-weight="600" text-anchor="middle" fill="#ffffff">全</text>
+<rect x="341.2" y="304" width="47.8" height="44" rx="5" fill="#00685e"/>
+<text x="365.09999999999997" y="332.0" font-size="18" font-weight="600" text-anchor="middle" fill="#ffffff">全</text>
+<rect x="395.0" y="304" width="47.8" height="44" rx="5" fill="#edf1f4"/>
+<text x="418.9" y="332.0" font-size="18" font-weight="600" text-anchor="middle" fill="#798993">—</text>
+<rect x="448.8" y="304" width="47.8" height="44" rx="5" fill="#edf1f4"/>
+<text x="472.7" y="332.0" font-size="18" font-weight="600" text-anchor="middle" fill="#798993">—</text>
+<rect x="502.5" y="304" width="47.8" height="44" rx="5" fill="#edf1f4"/>
+<text x="526.4" y="332.0" font-size="18" font-weight="600" text-anchor="middle" fill="#798993">—</text>
+<rect x="556.2" y="304" width="47.8" height="44" rx="5" fill="#edf1f4"/>
+<text x="580.1" y="332.0" font-size="18" font-weight="600" text-anchor="middle" fill="#798993">—</text>
+<rect x="610.0" y="304" width="47.8" height="44" rx="5" fill="#fce1cd"/>
+<text x="633.9" y="332.0" font-size="18" font-weight="600" text-anchor="middle" fill="#85340a">导</text>
+<rect x="663.8" y="304" width="47.8" height="44" rx="5" fill="#edf1f4"/>
+<text x="687.6999999999999" y="332.0" font-size="18" font-weight="600" text-anchor="middle" fill="#798993">—</text>
+<rect x="717.5" y="304" width="47.8" height="44" rx="5" fill="#fce1cd"/>
+<text x="741.4" y="332.0" font-size="18" font-weight="600" text-anchor="middle" fill="#85340a">导</text>
+<rect x="771.2" y="304" width="47.8" height="44" rx="5" fill="#d8e7fd"/>
+<text x="795.1" y="332.0" font-size="18" font-weight="600" text-anchor="middle" fill="#274d8d">限</text>
+<rect x="825.0" y="304" width="47.8" height="44" rx="5" fill="#fce1cd"/>
+<text x="848.9" y="332.0" font-size="18" font-weight="600" text-anchor="middle" fill="#85340a">导</text>
+<rect x="878.8" y="304" width="47.8" height="44" rx="5" fill="#edf1f4"/>
+<text x="902.6999999999999" y="332.0" font-size="18" font-weight="600" text-anchor="middle" fill="#798993">—</text>
+<rect x="932.5" y="304" width="47.8" height="44" rx="5" fill="#edf1f4"/>
+<text x="956.4" y="332.0" font-size="18" font-weight="600" text-anchor="middle" fill="#798993">—</text>
+<rect x="986.2" y="304" width="47.8" height="44" rx="5" fill="#edf1f4"/>
+<text x="1010.1" y="332.0" font-size="18" font-weight="600" text-anchor="middle" fill="#798993">—</text>
+<text x="1122" y="333" font-size="21" font-weight="600" text-anchor="middle" fill="#142c3b">8 → 4</text>
+<text x="34" y="385" font-size="20" font-weight="600" text-anchor="start" fill="#142c3b">RRF 融合</text>
+<rect x="180.0" y="356" width="47.8" height="44" rx="5" fill="#00685e"/>
+<text x="203.9" y="384.0" font-size="18" font-weight="600" text-anchor="middle" fill="#ffffff">全</text>
+<rect x="233.8" y="356" width="47.8" height="44" rx="5" fill="#00685e"/>
+<text x="257.7" y="384.0" font-size="18" font-weight="600" text-anchor="middle" fill="#ffffff">全</text>
+<rect x="287.5" y="356" width="47.8" height="44" rx="5" fill="#00685e"/>
+<text x="311.4" y="384.0" font-size="18" font-weight="600" text-anchor="middle" fill="#ffffff">全</text>
+<rect x="341.2" y="356" width="47.8" height="44" rx="5" fill="#00685e"/>
+<text x="365.09999999999997" y="384.0" font-size="18" font-weight="600" text-anchor="middle" fill="#ffffff">全</text>
+<rect x="395.0" y="356" width="47.8" height="44" rx="5" fill="#edf1f4"/>
+<text x="418.9" y="384.0" font-size="18" font-weight="600" text-anchor="middle" fill="#798993">—</text>
+<rect x="448.8" y="356" width="47.8" height="44" rx="5" fill="#edf1f4"/>
+<text x="472.7" y="384.0" font-size="18" font-weight="600" text-anchor="middle" fill="#798993">—</text>
+<rect x="502.5" y="356" width="47.8" height="44" rx="5" fill="#edf1f4"/>
+<text x="526.4" y="384.0" font-size="18" font-weight="600" text-anchor="middle" fill="#798993">—</text>
+<rect x="556.2" y="356" width="47.8" height="44" rx="5" fill="#fce1cd"/>
+<text x="580.1" y="384.0" font-size="18" font-weight="600" text-anchor="middle" fill="#85340a">导</text>
+<rect x="610.0" y="356" width="47.8" height="44" rx="5" fill="#edf1f4"/>
+<text x="633.9" y="384.0" font-size="18" font-weight="600" text-anchor="middle" fill="#798993">—</text>
+<rect x="663.8" y="356" width="47.8" height="44" rx="5" fill="#00685e"/>
+<text x="687.6999999999999" y="384.0" font-size="18" font-weight="600" text-anchor="middle" fill="#ffffff">全</text>
+<rect x="717.5" y="356" width="47.8" height="44" rx="5" fill="#fce1cd"/>
+<text x="741.4" y="384.0" font-size="18" font-weight="600" text-anchor="middle" fill="#85340a">导</text>
+<rect x="771.2" y="356" width="47.8" height="44" rx="5" fill="#edf1f4"/>
+<text x="795.1" y="384.0" font-size="18" font-weight="600" text-anchor="middle" fill="#798993">—</text>
+<rect x="825.0" y="356" width="47.8" height="44" rx="5" fill="#fce1cd"/>
+<text x="848.9" y="384.0" font-size="18" font-weight="600" text-anchor="middle" fill="#85340a">导</text>
+<rect x="878.8" y="356" width="47.8" height="44" rx="5" fill="#edf1f4"/>
+<text x="902.6999999999999" y="384.0" font-size="18" font-weight="600" text-anchor="middle" fill="#798993">—</text>
+<rect x="932.5" y="356" width="47.8" height="44" rx="5" fill="#edf1f4"/>
+<text x="956.4" y="384.0" font-size="18" font-weight="600" text-anchor="middle" fill="#798993">—</text>
+<rect x="986.2" y="356" width="47.8" height="44" rx="5" fill="#edf1f4"/>
+<text x="1010.1" y="384.0" font-size="18" font-weight="600" text-anchor="middle" fill="#798993">—</text>
+<text x="1122" y="385" font-size="21" font-weight="600" text-anchor="middle" fill="#142c3b">8 → 5</text>
+<path d="M34 423 H1186" stroke="#d2dbe0" fill="none"/>
+<rect x="34" y="445" width="32" height="32" rx="5" fill="#edf1f4"/>
+<text x="50.0" y="467.0" font-size="18" font-weight="600" text-anchor="middle" fill="#798993">—</text>
+<text x="77" y="467" font-size="18" font-weight="400" text-anchor="start" fill="#142c3b">前 50 名未覆盖</text>
+<rect x="280" y="445" width="32" height="32" rx="5" fill="#fce1cd"/>
+<text x="296.0" y="467.0" font-size="18" font-weight="600" text-anchor="middle" fill="#85340a">导</text>
+<text x="323" y="467" font-size="18" font-weight="400" text-anchor="start" fill="#142c3b">导入后未找到</text>
+<rect x="515" y="445" width="32" height="32" rx="5" fill="#ede2fa"/>
+<text x="531.0" y="467.0" font-size="18" font-weight="600" text-anchor="middle" fill="#62438c">类</text>
+<text x="558" y="467" font-size="18" font-weight="400" text-anchor="start" fill="#142c3b">定理筛选</text>
+<rect x="730" y="445" width="32" height="32" rx="5" fill="#d8e7fd"/>
+<text x="746.0" y="467.0" font-size="18" font-weight="600" text-anchor="middle" fill="#274d8d">限</text>
+<text x="773" y="467" font-size="18" font-weight="400" text-anchor="start" fill="#142c3b">输入预算</text>
+<rect x="950" y="445" width="32" height="32" rx="5" fill="#00685e"/>
+<text x="966.0" y="467.0" font-size="18" font-weight="600" text-anchor="middle" fill="#ffffff">全</text>
+<text x="993" y="467" font-size="18" font-weight="400" text-anchor="start" fill="#142c3b">保留完整路线</text>
+<text x="34" y="513" font-size="17" font-weight="400" text-anchor="start" fill="#415b6b">覆盖按标注路线计算。导、类、限标出首次失去完整覆盖的环节。Lean 原题通过率另行计分。</text>
+</g></svg>

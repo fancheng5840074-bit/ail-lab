@@ -4,6 +4,8 @@
 
 ## 1　用归档复算
 
+本次核对从原始 310,579 条语料重建 405 份上下文，逐一比对 810 次提交。13 份重新生成的统计、图和索引文件与归档相符。另核对了 30 条串行复验记录。每个题号、方法和尝试编号的组合只计一次。
+
 从仓库根目录运行。以下只用 Python 3.11 标准库，读本地文件，无需 Lean、模型、向量或完整语料。
 
 ~~~sh
@@ -13,9 +15,9 @@ python -B -X utf8 -m phase1.t4.cold
 python -B -X utf8 -m unittest phase1.t4.test_t4 phase1.t4.test_analysis
 ~~~
 
-- [verify.py](verify.py) 独立读取冻结题面、提交记录和 CSV。逐一重建候选文件摘要，检查八组分母、两次尝试、额外诊断、路线命中、四格表与同题净增益。它不导入实验运行器、T2 验收器或 T3 评分器。
+- [verify.py](verify.py) 独立读取冻结题面、提交记录和 CSV。逐一重建候选文件摘要，检查八组分母、两次尝试、额外诊断、路线命中、四格表、同题净增益、精确检验和零分歧时的区间。它不导入实验运行器、T2 验收器或 T3 评分器。
 - [recount.py](recount.py) 核对正式运行前的[配置版本](https://github.com/fancheng5840074-bit/ail-lab/commit/a874b5d0a5b26a9415ac55a2c621a2c713f5c3b3)、代码、排名、导入清单、脚本顺序、各阶段环境与提交摘要。它临时重建统计表与图，逐文件比较后清理。压缩文件比较解压内容。
-- [cold.py](cold.py) 在没有 `--out` 时只核对额外复验记录与原提交的关系。归档复算能发现内容或计分不一致，不能替代重新执行 Lean。
+- [cold.py](cold.py) 在没有 `--out` 时只核对额外复验记录与原提交的关系。对本次发布的归档还会核验[进程计时](results/timing.json)、预算边界及两份记录的摘要。归档复算能发现内容或计分不一致，不能替代重新执行 Lean。
 - 可选的 `python -B -X utf8 -m phase1.t4.recount --corpus` 从原始 JSONL 再生成全部输入、随机匹配和删除替换。需要已核对的 [Mathlib 语料](../../baselines/sources.json)。若本地没有，在仓库根目录运行 `python -X utf8 baselines/fetch_corpus.py`，约 332 MB。无需下载任何模型。
 
 ## 2　从题号还原提交
@@ -35,7 +37,7 @@ python -B -X utf8 -m phase1.t4.case 015 P3_drop 2 --json
 | `contexts.jsonl.gz`、`signatures.jsonl.gz` | 排名池 `pool`、与它逐项对应的 `reasons`、真正送入的 `shown = theorem_args` 和名称长度。此版 signatures 只含名称、类别、语料行号和长度 |
 | `attempts.jsonl`、`proofs.jsonl.gz` | 全部尝试、脚本原文与摘要。冻结题面仅保留一份，按 [T2 规则](../validator.py)填回证明即可还原全部提交字节 |
 | `checks.jsonl`、`templates.jsonl` | 原始状态、退出码、候选摘要、秒数、首段诊断和模板记录。T2 去除本机路径，每条诊断最长 2,500 字符 |
-| `validation.json`、`resources.json` | 三段运行的环境、打包和计时，以及按阶段汇总的开销。单次耗时之和包含并行重叠 |
+| `validation.json`、`resources.json`、`timing.json` | 三段运行的环境、打包和计时，以及按阶段汇总的开销。最后一份记录来自本次外层进程计时，精度为秒。单次耗时之和包含并行重叠 |
 | `summary.csv`、`per_task.csv`、`paired.csv` | 8 组统计、逐题覆盖与两次结果、同题配对和区间。`primary=1` 仅标记 P3 对 P0 |
 | `funnel.csv`、`coverage.svg` | 原始、导入、可用、送入四个步骤。`count_only` 和 `characters_only` 为事后放松另一项限制的离线覆盖计算，未运行新证明 |
 | `attribution.csv`、`sensitivity.csv` | 通过的证明与候选池、显示名单和类型闭包的交集，另列遮名和删引理前后差异。失败项的空白没有引用证据 |

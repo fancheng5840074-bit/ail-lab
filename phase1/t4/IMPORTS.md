@@ -1,6 +1,6 @@
 # T4 前置检查 · 检索结果在原题环境中是否存在
 
-[冻结题面](../frozen/tasks.jsonl) · [T3 排名](../t3/results/ranks.jsonl.gz) · [五组汇总](results/audit/availability.csv) · [逐题记录](results/audit/imports.csv)
+[T4 报告](README.md) · [冻结题面](../frozen/tasks.jsonl) · [T3 排名](../t3/results/ranks.jsonl.gz) · [五组汇总](results/audit/availability.csv) · [逐题记录](results/audit/imports.csv)
 
 ## 一项会影响证明实验的限制
 

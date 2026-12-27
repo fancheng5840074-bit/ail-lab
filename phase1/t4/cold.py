@@ -1,6 +1,8 @@
 """Non-scoring T2 checks of the SAME files. One serial pass, no edits or retries."""
 import argparse
 from collections import Counter
+from datetime import datetime
+import json
 from pathlib import Path
 import tempfile
 import time
@@ -15,6 +17,38 @@ def selected(records):
             (r["status"] == "verified" or r["status"] in details.INFRA)]
 
 
+def audit_clock(clock, source, dest, rows):
+    """Cross-check the wall-clock record from the published PowerShell run."""
+    plan, pin = run.load_plan()
+    if (clock["plan_sha256"] != pin or clock["run_id"] != plan["run_id"]
+            or clock["formal_checks_sha256"] != iv.sha(source / "checks.jsonl")
+            or clock["serial_ledger_sha256"] != iv.sha(dest)
+            or clock["serial_attempts"] != len(rows) or clock["separate_review_affects_scores"]
+            or clock["serial_statuses"] != Counter(r["fresh"]["status"] for r in rows)
+            or clock["serial_first_errors"] != Counter(details.first_error(r["fresh"]) for r in rows)
+            or clock["serial_elapsed_sum_s"] != round(sum(r["fresh"]["seconds"] for r in rows), 3)):
+        raise ValueError("timing record does not match the two ledgers")
+
+    def interval(name):
+        entry = clock[name]
+        start, end = [datetime.fromisoformat(entry[k]).timestamp() for k in ("start_utc", "end_utc")]
+        if end - start != entry["elapsed_s"] or end < start:
+            raise ValueError(("wall time", name))
+        return start, end
+
+    start, end = interval("budget_through_serial_checks")
+    first, last = interval("formal_run_including_archive")
+    serial, finish = interval("separate_serial_review")
+    deadline = datetime.fromisoformat(clock["deadline_utc"]).timestamp()
+    times = json.loads((source / "validation.json").read_bytes())["checker_times"]
+    if not (start <= first <= last <= serial <= finish == end <= deadline
+            and deadline - start == clock["machine_cap_s"] == plan["budget"]["machine_seconds"]
+            and clock["serial_elapsed_sum_s"] <= finish - serial + 1
+            and all(first <= t["start_utc_s"] <= last and
+                    t["start_utc_s"] + t["validation_s"] <= last + 1 for t in times)):
+        raise ValueError("inconsistent run boundaries or deadline")
+
+
 def audit(source, dest):
     data = case.load(source)
     logged = data[-1]
@@ -25,10 +59,14 @@ def audit(source, dest):
     for k, r in zip(keys, rows, strict=True):
         original = logged[k]
         fresh = r["fresh"]
+        case.recover(data, k)
         if (r["original_status"] != original["status"] or r["original_exit"] != original.get("exit_code")
                 or any(fresh[f] != original[f] for f in ("id", "formal_sha256", "target", "candidate_sha256"))
                 or (original["status"] == "verified" and fresh["status"] != "verified")):
             raise ValueError((k, "diagnostic evidence changed"))
+    timing = dest.with_name("timing.json")
+    if timing.exists():
+        audit_clock(json.loads(timing.read_bytes()), source, dest, rows)
     print("unchanged inputs", len(keys), "fresh statuses", dict(Counter(r["fresh"]["status"] for r in rows)))
 
 
